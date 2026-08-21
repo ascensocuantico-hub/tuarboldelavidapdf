@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<!-- Creado por Sonia Nook -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>El Árbol de la Vida — Tu mapa cabalístico personal · por Sonia Nook</title>
+<meta name="description" content="Descubre tu Árbol de la Vida personal en la Cábala a partir de tu nombre y fecha de nacimiento. Una guía completa y fácil de entender, creada por Sonia Nook.">
+<meta name="author" content="Sonia Nook">
+<meta name="theme-color" content="#080a06">
+
+<!-- Open Graph / Facebook / WhatsApp preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Árbol de la Vida — Tu mapa cabalístico personal">
+<meta property="og:description" content="Descubre tu Árbol de la Vida personal en la Cábala a partir de tu nombre y fecha de nacimiento, creado por Sonia Nook.">
+<meta property="og:image" content="fondo-arbol-vida.png">
+<meta property="og:url" content="https://conocimientosagrado.netlify.app/">
+<meta property="og:locale" content="es_ES">
+<!-- Twitter Card (algunos clientes de mensajería también la usan) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El Árbol de la Vida — Tu mapa cabalístico personal">
+<meta name="twitter:description" content="Descubre tu Árbol de la Vida personal en la Cábala, creado por Sonia Nook.">
+<meta name="twitter:image" content="fondo-arbol-vida.png">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #060d09;
+    --bg-alt: #0b2a1c;
+    --panel: #123a26;
+    --panel-2: #0f2f1f;
+    --gold: #d9af52;
+    --gold-bright: #f5d383;
+    --bronze: #9c6a34;
+    --leather: #3c2a16;
+    --emerald: #1c5c3d;
+    --parchment: #ecdfc0;
+    --muted: #a89968;
+    --text: #efe7d2;
+    --line: rgba(217,175,82,0.3);
+    --shadow-gold: 0 0 26px rgba(217,175,82,0.4);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: url('fondo-arbol-vida.png') no-repeat center top fixed;
+    background-size: cover;
+    background-color: var(--bg);
+    color:var(--text);
+    font-family:'Crimson Text', serif;
+    font-size:18px;
+    line-height:1.6;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold); color:#1a1330;}
+  a{color:var(--gold-bright);}
+
+  .starfield{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #f5d383 0, transparent 100%),
+      radial-gradient(1px 1px at 70% 60%, #f5d383 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 80%, #f5d383 0, transparent 100%),
+      radial-gradient(1px 1px at 85% 15%, #f5d383 0, transparent 100%),
+      radial-gradient(1px 1px at 60% 25%, #f5d383 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 10% 65%, #f5d383 0, transparent 100%),
+      radial-gradient(1px 1px at 92% 80%, #f5d383 0, transparent 100%);
+    background-repeat:no-repeat;
+  }
+  .bg-overlay{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(7,9,10,.55) 0%, rgba(7,9,10,.72) 35%, rgba(7,9,10,.9) 100%);
+  }
+
+  .wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:0 20px 80px;}
+
+  /* Top bar: credit + language switch */
+  .top-bar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 4px 0; font-family:'Space Mono', monospace; font-size:12px;
+    color:var(--muted);
+  }
+  .credit-tag{letter-spacing:.04em;}
+  .credit-tag strong{color:var(--gold-bright); font-weight:700;}
+  .lang-switch{display:flex; gap:6px;}
+  .lang-btn{
+    background:transparent; border:1px solid var(--line); color:var(--muted);
+    font-family:'Space Mono',monospace; font-size:11.5px; letter-spacing:.08em;
+    padding:5px 11px; border-radius:20px; cursor:pointer; transition:all .15s;
+  }
+  .lang-btn.active{background:var(--gold); color:#1a1330; border-color:var(--gold); font-weight:700;}
+  .lang-btn:hover{border-color:var(--gold);}
+
+  header.hero{
+    text-align:center;
+    padding:40px 16px 40px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:48px;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  h1.title{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    font-size:clamp(32px, 6vw, 58px);
+    letter-spacing:.03em;
+    margin:0 0 14px;
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, var(--bronze));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:var(--shadow-gold);
+  }
+  .subtitle{
+    color:var(--muted);
+    font-style:italic;
+    font-size:19px;
+    max-width:580px;
+    margin:0 auto;
+  }
+  .creator-line{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.1em;
+    color:var(--bronze);
+    margin-top:16px;
+  }
+  .bio-line{
+    font-family:'Crimson Text', serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--parchment);
+    opacity:.85;
+    max-width:480px;
+    margin:10px auto 0;
+  }
+
+  section h2{
+    font-family:'Cinzel', serif;
+    font-size:25px;
+    color:var(--gold-bright);
+    letter-spacing:.02em;
+    margin-top:0;
+  }
+  section h3{
+    font-family:'Cinzel', serif;
+    font-size:17px;
+    color:var(--gold-bright);
+    margin:0 0 8px;
+  }
+
+  /* Intro / educational section */
+  .intro{
+    display:grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap:36px;
+    align-items:center;
+    margin-bottom:40px;
+  }
+  @media (max-width:760px){ .intro{grid-template-columns:1fr;} }
+  .intro p{color:var(--text); opacity:.94;}
+  .pillars-mini{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    display:flex;
+    gap:14px;
+    margin-top:18px;
+    flex-wrap:wrap;
+  }
+  .pillars-mini span{border:1px solid var(--line); padding:4px 10px; border-radius:2px;}
+
+  .mini-tree{width:100%; max-width:320px; margin:0 auto; display:block;}
+
+  /* Beginner guide accordion */
+  .guide{margin-bottom:56px;}
+  .guide-intro{color:var(--muted); margin-top:-8px;}
+  details.guide-item{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:12px;
+    padding:0;
+    overflow:hidden;
+  }
+  details.guide-item summary{
+    cursor:pointer;
+    list-style:none;
+    padding:18px 22px;
+    font-family:'Cinzel', serif;
+    font-size:16.5px;
+    color:var(--gold-bright);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  details.guide-item summary::-webkit-details-marker{display:none;}
+  details.guide-item summary::after{
+    content:"+";
+    font-family:'Space Mono',monospace;
+    color:var(--gold);
+    font-size:20px;
+    flex-shrink:0;
+    transition:transform .2s;
+  }
+  details.guide-item[open] summary::after{transform:rotate(45deg);}
+  details.guide-item .guide-body{
+    padding:0 22px 22px;
+    color:var(--text);
+    opacity:.94;
+  }
+  details.guide-item .guide-body p{margin:0 0 12px;}
+  details.guide-item .guide-body ul{margin:0 0 12px; padding-left:20px;}
+  details.guide-item .guide-body li{margin-bottom:8px;}
+  .world-badge{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:11px;
+    color:var(--gold); border:1px solid var(--line); border-radius:3px; padding:2px 8px; margin-right:8px;
+  }
+
+  /* Paywall / symbolic payment gate */
+  .paywall-card{
+    background:linear-gradient(160deg, rgba(60,42,22,.55), var(--panel-2));
+    border:1px solid var(--gold);
+    border-radius:6px;
+    padding:38px 32px;
+    margin-bottom:64px;
+    text-align:center;
+    box-shadow: var(--shadow-gold);
+  }
+  .paywall-price{
+    font-family:'Cinzel', serif;
+    font-size:clamp(40px,7vw,64px);
+    font-weight:700;
+    color:var(--gold-bright);
+    margin:6px 0 4px;
+    text-shadow:var(--shadow-gold);
+  }
+  .paywall-price small{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color:var(--muted);
+    display:block;
+    letter-spacing:.08em;
+    margin-top:4px;
+  }
+  .paywall-desc{
+    max-width:560px;
+    margin:14px auto 24px;
+    color:var(--text);
+    opacity:.92;
+  }
+  .paywall-methods{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px 22px;
+    max-width:420px;
+    margin:0 auto 22px;
+  }
+  .paywall-methods .method-label{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:10px;
+  }
+  .paywall-divider{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    text-align:center;
+    margin:16px 0;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+  }
+  .phone-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .phone-number{
+    font-family:'Space Mono', monospace;
+    font-size:20px;
+    color:var(--parchment);
+    letter-spacing:.04em;
+  }
+  .btn-copy{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .btn-copy:hover{background:var(--gold); color:#1a1330;}
+  .paywall-concept{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:10px;
+  }
+  .btn-confirm{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color:#241a05;
+    border:none;
+    font-family:'Cinzel', serif;
+    font-weight:600;
+    letter-spacing:.06em;
+    font-size:15px;
+    padding:14px 30px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-confirm:hover{transform:translateY(-1px); box-shadow:var(--shadow-gold);}
+  .btn-secondary-confirm{
+    display:inline-block;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:.05em;
+    padding:9px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:16px;
+    transition:all .15s;
+  }
+  .btn-secondary-confirm:hover{border-color:var(--gold); color:var(--gold-bright);}
+  .paywall-note{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    max-width:480px;
+    margin:18px auto 0;
+    opacity:.85;
+  }
+  .copied-tag{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:var(--gold-bright);
+    margin-left:6px;
+    opacity:0;
+    transition:opacity .2s;
+  }
+  .copied-tag.show{opacity:1;}
+
+  /* Share buttons — llamativos, para atraer visitas */
+  .share-block{
+    margin:56px auto 0;
+    max-width:460px;
+    text-align:center;
+  }
+  .share-invite{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:12px;
+  }
+  .share-row{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn-share{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Cinzel', serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.03em;
+    padding:12px 24px;
+    border-radius:26px;
+    border:1px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .15s, box-shadow .15s;
+    color:#fff;
+  }
+  .btn-share:hover{transform:translateY(-2px);}
+  .btn-share svg{width:18px; height:18px; flex-shrink:0;}
+  .btn-share.email{background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#241a05;}
+  .btn-share.email:hover{box-shadow:var(--shadow-gold);}
+  .btn-share.tiktok{background:linear-gradient(180deg,#2c2c2c,#111);}
+  .btn-share.tiktok:hover{box-shadow:0 0 22px rgba(255,255,255,.25);}
+
+  /* Form */
+  .form-card{
+    background:linear-gradient(160deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:36px 32px;
+    margin-bottom:64px;
+    position:relative;
+  }
+  .form-card::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:6px;
+    padding:1px;
+    background:linear-gradient(135deg, rgba(217,175,82,.55), transparent 40%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events:none;
+  }
+  .field{margin-bottom:22px;}
+  label{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:8px;
+  }
+  input[type=text], input[type=date]{
+    width:100%;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    color:var(--parchment);
+    font-family:'Crimson Text', serif;
+    font-size:18px;
+    padding:12px 14px;
+    border-radius:3px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,175,82,.18);}
+  input::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(1) saturate(3) hue-rotate(5deg);}
+
+  .btn-reveal{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color:#241a05;
+    border:none;
+    font-family:'Cinzel', serif;
+    font-weight:600;
+    letter-spacing:.06em;
+    font-size:15px;
+    padding:14px 30px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+    margin-top:6px;
+  }
+  .btn-reveal:hover{transform:translateY(-1px); box-shadow:var(--shadow-gold);}
+  .btn-reveal:active{transform:translateY(0);}
+  .error-msg{color:#e08a6a; font-family:'Space Mono',monospace; font-size:13px; margin-top:10px; display:none;}
+
+  /* Results */
+  #results{display:none;}
+  .tree-stage{
+    background:radial-gradient(ellipse at 50% 20%, rgba(217,175,82,.16), transparent 55%), radial-gradient(ellipse at 50% 90%, rgba(28,92,61,.35), transparent 60%), var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px;
+    margin-bottom:40px;
+  }
+  .tree-stage svg{width:100%; height:auto; display:block; max-width:600px; margin:0 auto;}
+  .sefira-node circle{transition:r .3s, filter .3s;}
+  .sefira-node text{
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    fill: var(--parchment);
+    text-anchor:middle;
+  }
+  .sefira-node .heb{font-family:'Cinzel',serif; font-size:12.5px;}
+  .sefira-node.lit circle{filter:drop-shadow(0 0 16px currentColor) saturate(1.3);}
+  .path-line{stroke:rgba(217,175,82,.3); stroke-width:1;}
+  .path-line.lit{stroke:var(--gold); stroke-width:1.8; opacity:.95;}
+
+  .legend-row{
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px;
+  }
+  .legend-chip{
+    font-family:'Space Mono',monospace; font-size:11px; color:var(--muted);
+    border:1px solid var(--line); border-radius:20px; padding:4px 10px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .legend-dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
+
+  .aspect-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--gold);
+    border-radius:4px;
+    padding:26px 28px;
+    margin-bottom:22px;
+  }
+  .aspect-label{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .aspect-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:10px;}
+  .aspect-sefira{
+    font-family:'Cinzel', serif;
+    font-size:22px;
+    color:var(--gold-bright);
+  }
+  .aspect-number{
+    font-family:'Space Mono', monospace;
+    color:var(--gold);
+    font-size:14px;
+    border:1px solid var(--line);
+    padding:2px 8px;
+    border-radius:3px;
+  }
+  .aspect-card p{margin:0 0 10px; opacity:.94;}
+  .keywords{font-family:'Space Mono', monospace; font-size:12px; color:var(--muted);}
+  .master-flag{
+    display:inline-block; margin-top:10px; font-family:'Space Mono',monospace; font-size:11.5px;
+    color:var(--gold-bright); border:1px dashed var(--gold); padding:4px 9px; border-radius:3px;
+  }
+
+  .synthesis{
+    background:linear-gradient(160deg, rgba(60,42,22,.45), rgba(7,9,10,0));
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:30px 30px 26px;
+    margin:36px 0 56px;
+  }
+  .synthesis h2{margin-top:0;}
+  .synthesis p{opacity:.95;}
+
+  .personal-year-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:18px;
+    margin-bottom:40px;
+  }
+  .py-card{
+    background:linear-gradient(160deg, var(--panel), var(--panel-2));
+    border:1px solid var(--gold);
+    border-radius:6px;
+    padding:22px 24px;
+  }
+  .py-year{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .py-number{
+    font-family:'Cinzel', serif;
+    font-size:34px;
+    font-weight:700;
+    color:var(--gold-bright);
+    margin-bottom:8px;
+  }
+  .py-theme{
+    font-family:'Cinzel', serif;
+    font-size:15px;
+    color:var(--gold-bright);
+    margin-bottom:8px;
+  }
+  .py-days{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+
+  /* Full tree reference */
+  .grid-sefirot{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px,1fr));
+    gap:16px;
+    margin-top:24px;
+  }
+  .mini-card{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:16px 18px;
+    border-top:3px solid var(--card-color, var(--gold));
+  }
+  .mini-card h3{
+    font-family:'Cinzel', serif; font-size:15px; margin:0 0 6px; color:var(--gold-bright);
+    display:flex; align-items:center; gap:8px;
+  }
+  .mini-card .num-badge{
+    font-family:'Space Mono',monospace; font-size:11px; color:#1a1330;
+    background:var(--gold); border-radius:50%; width:20px; height:20px;
+    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .mini-card p{font-size:15px; color:var(--muted); margin:0 0 8px;}
+  .mini-card .mini-meta{font-family:'Space Mono',monospace; font-size:11px; color:var(--bronze);}
+
+  .letter-card{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:14px 16px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .letter-glyph{
+    font-size:28px;
+    color:var(--gold-bright);
+    line-height:1;
+    flex-shrink:0;
+    width:34px;
+    text-align:center;
+    padding-top:2px;
+  }
+  .letter-info h3{
+    font-family:'Cinzel', serif; font-size:14.5px; margin:0 0 4px; color:var(--gold-bright);
+  }
+  .letter-info .letter-path{
+    font-family:'Space Mono',monospace; font-size:10.5px; color:var(--muted); display:block; margin-bottom:4px;
+  }
+  .letter-info p{font-size:14px; color:var(--text); opacity:.88; margin:0;}
+
+  footer{
+    text-align:center;
+    padding:40px 16px 10px;
+    color:var(--muted);
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    border-top:1px solid var(--line);
+    margin-top:40px;
+    line-height:1.9;
+  }
+  footer .footer-credit{color:var(--gold-bright); font-size:12.5px; letter-spacing:.06em;}
+
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  input:focus-visible, button:focus-visible{outline:2px solid var(--gold-bright); outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="bg-overlay" aria-hidden="true"></div>
+<div class="starfield" aria-hidden="true"></div>
+<div class="wrap">
+
+  <div class="top-bar">
+    <span class="credit-tag" data-i18n="creditTag">Creado por <strong>Sonia Nook</strong></span>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang-btn active" data-lang="es">ES</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">Cábala · Numerología del alma</div>
+    <h1 class="title">El Árbol de la Vida</h1>
+    <p class="subtitle" data-i18n="subtitle">Tu mapa cabalístico personal, trazado a partir de tu nombre y tu fecha de nacimiento.</p>
+    <p class="creator-line" data-i18n="creatorLine">✦ Una creación de Sonia Nook ✦</p>
+    <p class="bio-line" data-i18n="bioLine">Terapeuta holística · Levanto árboles de vida y acompaño tu proceso de transformación.</p>
+  </header>
+
+  <section class="intro">
+    <div>
+      <h2 data-i18n="introHeading">¿Qué es el Árbol de la Vida?</h2>
+      <p data-i18n="introPara1">En la Cábala, el <strong>Etz Chaim</strong> (Árbol de la Vida) es un mapa de diez centros de energía llamados <strong>sefirot</strong>, unidos por veintidós senderos. Se organizan en tres columnas: la de la <strong>Misericordia</strong> (derecha), la del <strong>Rigor</strong> (izquierda) y la del <strong>Equilibrio</strong> (centro).</p>
+      <p data-i18n="introPara2">Cada persona, según esta tradición simbólica, resuena con ciertas sefirot más que con otras. Esta app calcula tres números a partir de tus datos y los ubica en el árbol para ofrecerte una lectura de autoconocimiento, explicada de forma sencilla para quienes recién se acercan a este tema.</p>
+      <p data-i18n="introPara3">Más abajo encontrarás también las fechas sagradas del calendario hebreo para 2026 y 2027, una guía sobre las heridas del alma y su sanación, y la virtud que te corresponde cultivar según tu lectura personal.</p>
+      <p data-i18n="introPara4">Al final de tu lectura individual podrás descargar un <strong>PDF completo y personalizado</strong> con el dibujo de tu Árbol de la Vida, el símbolo y el propósito de cada sefirá, tu Año Personal 2026-2027 y tu síntesis integrada, listo para guardar o imprimir.</p>
+      <div class="pillars-mini">
+        <span data-i18n="pillarRight">Columna derecha · Misericordia</span>
+        <span data-i18n="pillarCenter">Columna central · Equilibrio</span>
+        <span data-i18n="pillarLeft">Columna izquierda · Rigor</span>
+      </div>
+    </div>
+    <div>
+      <svg class="mini-tree" viewBox="0 0 400 600" role="img" aria-label="Diagrama del Árbol de la Vida">
+        <g id="miniPaths"></g>
+        <g id="miniNodes"></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2 data-i18n="guideHeading">Guía para principiantes: la Kabbálah paso a paso</h2>
+    <p class="guide-intro" data-i18n="guideIntro">Si es la primera vez que te acercas a este tema, empieza por aquí. Toca cada pregunta para abrirla.</p>
+
+    <details class="guide-item" open>
+      <summary data-i18n="g1Title">¿Qué es la Kabbálah?</summary>
+      <div class="guide-body">
+        <p data-i18n="g1Body">La Kabbálah (también escrita Cábala o Qabalah) es una tradición mística judía muy antigua que intenta explicar cómo lo infinito e incomprensible —llamado <strong>Ein Sof</strong>, "lo Sin Límite"— se despliega paso a paso hasta convertirse en el mundo físico que conocemos. El Árbol de la Vida es el mapa que representa ese despliegue: diez estaciones de energía por las que pasa la creación, desde la idea más pura hasta la materia concreta.</p>
+        <p data-i18n="g1Body2">No hace falta ser religioso ni experto para usarla como herramienta de autoconocimiento: muchas personas la emplean simplemente como un lenguaje simbólico para reflexionar sobre su personalidad y su camino de vida, igual que se usa la astrología o el tarot.</p>
+      </div>
+    </details>
+
+    <details class="guide-item">
+      <summary data-i18n="g2Title">Las diez sefirot: ¿qué son exactamente?</summary>
+      <div class="guide-body">
+        <p data-i18n="g2Body">Cada <strong>sefirá</strong> (plural: sefirot) es como una "estación de energía" con una personalidad propia: una representa la voluntad pura, otra la sabiduría intuitiva, otra la disciplina, otra el amor incondicional, y así sucesivamente. Juntas describen todos los matices de la experiencia humana. Más abajo en esta página puedes ver las diez completas, con su significado, su virtud y su reto.</p>
+      </div>
+    </details>
+
+    <details class="guide-item">
+      <summary data-i18n="g3Title">Las tres columnas del árbol</summary>
+      <div class="guide-body">
+        <p data-i18n="g3Body">Las sefirot no están sueltas: se organizan en tres columnas verticales.</p>
+        <ul>
+          <li data-i18n="g3Li1"><strong>Columna derecha — Misericordia:</strong> la energía que expande, da y crece (Chokmah, Chesed, Netzach).</li>
+          <li data-i18n="g3Li2"><strong>Columna izquierda — Rigor:</strong> la energía que contiene, ordena y pone límites (Binah, Gevurah, Hod).</li>
+          <li data-i18n="g3Li3"><strong>Columna central — Equilibrio:</strong> el punto medio que armoniza a las otras dos (Keter, Tiferet, Yesod, Malkuth).</li>
+        </ul>
+        <p data-i18n="g3Body2">Ninguna columna es "mejor" que otra: una vida equilibrada necesita tanto la expansión como el límite.</p>
+      </div>
+    </details>
+
+    <details class="guide-item">
+      <summary data-i18n="g4Title">Los cuatro mundos</summary>
+      <div class="guide-body">
+        <p data-i18n="g4Body">La tradición cabalística explica que el árbol completo se repite en cuatro niveles o "mundos", cada vez más densos, desde la idea pura hasta la materia:</p>
+        <ul>
+          <li><span class="world-badge">1</span><span data-i18n="g4Li1"><strong>Atzilut (Emanación):</strong> el mundo de la energía divina pura, aún sin forma.</span></li>
+          <li><span class="world-badge">2</span><span data-i18n="g4Li2"><strong>Beriá (Creación):</strong> donde surge la primera idea o intención.</span></li>
+          <li><span class="world-badge">3</span><span data-i18n="g4Li3"><strong>Yetzirá (Formación):</strong> donde la idea toma forma emocional y mental.</span></li>
+          <li><span class="world-badge">4</span><span data-i18n="g4Li4"><strong>Asiá (Acción):</strong> el mundo físico y concreto en el que vivimos día a día.</span></li>
+        </ul>
+        <p data-i18n="g4Body2">Cuando esta app habla de "Malkuth" como el punto donde todo "se manifiesta", se refiere justamente a este último mundo: Asiá, lo tangible.</p>
+      </div>
+    </details>
+
+    <details class="guide-item">
+      <summary data-i18n="g5Title">¿Cómo se calcula mi lectura personal?</summary>
+      <div class="guide-body">
+        <p data-i18n="g5Body">Esta app traduce tu nombre y tu fecha de nacimiento en tres números, siguiendo el sistema numerológico que asigna un valor a cada letra:</p>
+        <ul>
+          <li data-i18n="g5Li1"><strong>Camino de Vida:</strong> se calcula sumando todos los dígitos de tu fecha de nacimiento. Representa tu propósito de fondo.</li>
+          <li data-i18n="g5Li2"><strong>Expresión:</strong> se calcula sumando el valor numérico de todas las letras de tu nombre completo. Representa cómo te manifiestas ante el mundo.</li>
+          <li data-i18n="g5Li3"><strong>Deseo del Alma:</strong> se calcula sumando solo las vocales de tu nombre. Representa lo que anhelas en tu interior.</li>
+        </ul>
+        <p data-i18n="g5Body2">Cada número (del 1 al 9, con algunas excepciones llamadas "números maestros": 11, 22 y 33) corresponde a una sefirá del árbol. Así, tu lectura ilumina tres puntos distintos del árbol, más Malkuth, que siempre se incluye como el lugar donde todo se vuelve realidad concreta.</p>
+      </div>
+    </details>
+
+    <details class="guide-item">
+      <summary data-i18n="g6Title">Fechas sagradas de la Cábala 2026-2027</summary>
+      <div class="guide-body">
+        <p data-i18n="g6Body">El calendario hebreo marca días de especial fuerza espiritual, ideales para la reflexión, la renovación y el trabajo interior con tu Árbol de la Vida. Estas son las fechas principales para los próximos dos años (fuera de Israel):</p>
+        <ul>
+          <li data-i18n="g6Li1"><strong>Purim 2026:</strong> 2-3 de marzo · <strong>Purim 2027:</strong> 22-23 de marzo — la alegría que transforma la amenaza en fiesta.</li>
+          <li data-i18n="g6Li2"><strong>Pésaj (Pascua) 2026:</strong> 2-9 de abril · <strong>Pésaj 2027:</strong> 21-29 de abril — la liberación del alma esclavizada.</li>
+          <li data-i18n="g6Li3"><strong>Lag BaÓmer 2026:</strong> 5 de mayo — pausa festiva en el camino de la disciplina interior.</li>
+          <li data-i18n="g6Li4"><strong>Shavuot 2026:</strong> 22 de mayo · <strong>Shavuot 2027:</strong> 11-12 de junio — la entrega de la sabiduría.</li>
+          <li data-i18n="g6Li5"><strong>Tisha B'Av 2026:</strong> 23 de julio · <strong>Tisha B'Av 2027:</strong> 11-12 de agosto — día de duelo y de mirar de frente lo roto.</li>
+          <li data-i18n="g6Li6"><strong>Rosh Hashaná (Año Nuevo) 2026:</strong> 12-13 de septiembre · <strong>2027:</strong> 1-3 de octubre — el reinicio del ciclo.</li>
+          <li data-i18n="g6Li7"><strong>Yom Kipur 2026:</strong> 21 de septiembre · <strong>2027:</strong> 10-11 de octubre — el día del perdón y el ajuste de cuentas con el alma.</li>
+          <li data-i18n="g6Li8"><strong>Sucot 2026:</strong> 26 de septiembre - 3 de octubre · <strong>2027:</strong> 16-22 de octubre — la fragilidad y la protección.</li>
+          <li data-i18n="g6Li9"><strong>Simjat Torá 2026:</strong> 4 de octubre · <strong>2027:</strong> 24 de octubre — la alegría del conocimiento recibido.</li>
+          <li data-i18n="g6Li10"><strong>Janucá 2026:</strong> 4-12 de diciembre · <strong>2027-2028:</strong> 25 de diciembre - 1 de enero — la luz que resiste a la oscuridad.</li>
+        </ul>
+        <p class="keywords" data-i18n="g6Note">Fechas para la diáspora (fuera de Israel). El calendario hebreo comienza cada día al anochecer del día anterior.</p>
+      </div>
+    </details>
+
+    <details class="guide-item">
+      <summary data-i18n="g7Title">Las heridas del alma y su sanación</summary>
+      <div class="guide-body">
+        <p data-i18n="g7Intro">Además del mapa de las sefirot, muchas tradiciones de trabajo interior reconocen cinco heridas emocionales profundas que todos llevamos en distinta medida. Reconocerlas es el primer paso para sanarlas:</p>
+        <ul>
+          <li data-i18n="g7Li1"><strong>Rechazo:</strong> el miedo a no ser aceptado tal como eres. Sana al practicar la autoaceptación y permitirte ocupar espacio sin pedir permiso.</li>
+          <li data-i18n="g7Li2"><strong>Abandono:</strong> el miedo a quedarte solo/a. Sana al construir una relación estable contigo mismo/a, de modo que la compañía externa deje de ser una necesidad urgente.</li>
+          <li data-i18n="g7Li3"><strong>Humillación:</strong> el miedo a ser juzgado o avergonzado. Sana al practicar la dignidad propia y soltar la necesidad de aprobación constante.</li>
+          <li data-i18n="g7Li4"><strong>Traición:</strong> el miedo a que rompan tu confianza. Sana al aprender a confiar de nuevo poco a poco, sin proyectar heridas pasadas en vínculos nuevos.</li>
+          <li data-i18n="g7Li5"><strong>Injusticia:</strong> el miedo a no ser tratado con equidad. Sana al practicar la flexibilidad y soltar la rigidez del "todo debe ser perfecto".</li>
+        </ul>
+        <p data-i18n="g7Body2">En el lenguaje del árbol, estas heridas suelen manifestarse cuando una sefirá está en desequilibrio: por ejemplo, un exceso de Gevurah (rigor) sin el contrapeso de Chesed (misericordia) puede endurecer una herida de injusticia. Reconocer en qué sefirá se concentra tu energía —a través de tu lectura personal— te da pistas sobre qué virtud cultivar para sanar.</p>
+        <p class="keywords" data-i18n="g7Note">Esta información es una herramienta de reflexión simbólica y no sustituye el acompañamiento de un profesional de la salud mental. Si una herida emocional te afecta profundamente en tu día a día, te animamos a buscar apoyo terapéutico.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="paywall-card" id="paywallCard">
+    <div class="eyebrow" data-i18n="paywallEyebrow">Levanta tu Árbol de la Vida</div>
+    <div class="paywall-price">6€<small data-i18n="paywallPriceSmall">pago único, con tarjeta, vía PayPal</small></div>
+    <p class="paywall-desc" data-i18n="paywallDesc">Agradezco de corazón tu intercambio de energía, que me permite seguir trabajando para compartir con el mundo mi conocimiento a través de libros y audios sobre el conocimiento ancestral sagrado más importante de la historia.</p>
+
+    <div class="paywall-methods">
+      <div class="method-label" data-i18n="paywallMethodLabelPaypal">Pago seguro con tarjeta a través de PayPal</div>
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" id="paypalPayForm">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" value="ascensocuantico@gmail.com">
+        <input type="hidden" name="item_name" value="Árbol de la Vida - Lectura personal">
+        <input type="hidden" name="amount" value="6.00">
+        <input type="hidden" name="currency_code" value="EUR">
+        <input type="hidden" name="return" value="https://conocimientosagrado.netlify.app/?paid=true">
+        <input type="hidden" name="cancel_return" value="https://conocimientosagrado.netlify.app/">
+        <button type="submit" class="btn-confirm" data-i18n="payWithCardBtn">Pagar 6€ con tarjeta</button>
+      </form>
+
+      <div class="paywall-divider" data-i18n="orLabel">o también por</div>
+
+      <div class="method-label" data-i18n="paywallMethodLabelBizum">Bizum</div>
+      <div class="phone-row">
+        <span class="phone-number" id="bizumPhone">651 52 47 23</span>
+        <button type="button" class="btn-copy" id="copyPhoneBtn" data-i18n="copyBtn">Copiar número</button>
+        <span class="copied-tag" id="copiedTag" data-i18n="copiedTag">¡Copiado!</span>
+      </div>
+      <div class="paywall-concept" data-i18n="paywallConcept">Envía 6€ con el concepto "Árbol de la Vida" y luego pulsa "Ya pagué, continuar"</div>
+    </div>
+
+    <button type="button" class="btn-secondary-confirm" id="confirmPaidBtn" data-i18n="confirmPaidBtn">Ya pagué, continuar</button>
+    <p class="paywall-note" data-i18n="paywallNote">Al pulsar "Pagar", se abrirá PayPal en una pestaña nueva para completar el pago de forma segura (no necesitas tener cuenta de PayPal, puedes pagar como invitado con tarjeta). Al terminar, vuelve aquí y pulsa "Ya pagué, continuar".</p>
+  </section>
+
+  <section class="form-card" id="formSection" style="display:none;">
+    <h2 data-i18n="formHeading" style="margin-top:0;">Calcula tu lectura</h2>
+    <p style="color:var(--muted); margin-top:-6px;" data-i18n="formPara">Necesitamos tu nombre, tus dos apellidos (tal como te llamas, sin apodos) y tu fecha de nacimiento.</p>
+    <form id="readingForm" novalidate>
+      <div class="field">
+        <label for="firstname" data-i18n="labelFirstName">Nombre</label>
+        <input type="text" id="firstname" name="firstname" placeholder="Ej: María Fernanda" autocomplete="given-name" required>
+      </div>
+      <div class="field">
+        <label for="lastname1" data-i18n="labelLastName1">Primer apellido</label>
+        <input type="text" id="lastname1" name="lastname1" placeholder="Ej: López" autocomplete="family-name" required>
+      </div>
+      <div class="field">
+        <label for="lastname2" data-i18n="labelLastName2">Segundo apellido</label>
+        <input type="text" id="lastname2" name="lastname2" placeholder="Ej: García" autocomplete="additional-name" required>
+      </div>
+      <div class="field">
+        <label for="birthdate" data-i18n="labelDate">Fecha de nacimiento</label>
+        <input type="date" id="birthdate" name="birthdate" required>
+      </div>
+      <button type="submit" class="btn-reveal" data-i18n="buttonReveal">Revelar mi Árbol</button>
+      <div class="error-msg" id="errorMsg" data-i18n="errorMsg">Por favor completa tu nombre, tus dos apellidos y tu fecha de nacimiento.</div>
+    </form>
+  </section>
+
+  <section id="results" aria-live="polite">
+
+    <div class="tree-stage">
+      <svg viewBox="0 0 400 600" role="img" aria-label="Tu Árbol de la Vida personal">
+        <g id="pathsGroup"></g>
+        <g id="nodesGroup"></g>
+      </svg>
+      <div class="legend-row" id="legendRow"></div>
+    </div>
+
+    <div id="aspectsContainer"></div>
+
+    <div id="personalYearContainer"></div>
+
+    <div class="synthesis">
+      <h2 data-i18n="synthesisHeading">Tu lectura integrada</h2>
+      <p id="synthesisText"></p>
+      <button type="button" class="btn-reveal" id="downloadPdfBtn" style="margin-top:18px;" data-i18n="downloadPdfBtn">📄 Descargar mi Árbol en PDF</button>
+    </div>
+
+    <section>
+      <h2 data-i18n="allSefirotHeading">El árbol completo, sefirá por sefirá</h2>
+      <p style="color:var(--muted);" data-i18n="allSefirotPara">Para que puedas explorar el resto del árbol, no solo tus tres puntos destacados:</p>
+      <div class="grid-sefirot" id="allSefirotGrid"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="lettersHeading">Los 22 senderos: las letras hebreas</h2>
+      <p style="color:var(--muted);" data-i18n="lettersPara">Además de las diez sefirot, la tradición cabalística describe 22 senderos que las conectan, cada uno asociado a una letra del alefato hebreo. Son los caminos que recorre la energía entre un centro y otro.</p>
+      <div class="grid-sefirot" id="pathsGrid"></div>
+    </section>
+
+  </section>
+
+  <div class="share-block">
+    <div class="share-invite" data-i18n="shareInviteFooter">Escríbenos o síguenos</div>
+    <div class="share-row">
+      <a class="btn-share email" id="shareEmail" href="mailto:arboldetuvida22@gmail.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.2.3 7.3 6.1a1 1 0 0 0 1 0l7.3-6.1H4.2zM20 7.4l-7.06 5.9a3 3 0 0 1-3.88 0L4 7.4V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.4z"/></svg>
+        <span data-i18n="shareEmail">Email</span>
+      </a>
+      <a class="btn-share tiktok" id="shareTiktok" href="https://tiktok.com/@tikkun23" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.02-2.76h-3.16v13.4c0 1.6-1.3 2.9-2.9 2.9a2.9 2.9 0 0 1 0-5.8c.29 0 .57.04.83.12V10.5a6.07 6.07 0 0 0-.83-.06 6.13 6.13 0 1 0 6.13 6.13V9.75a7.4 7.4 0 0 0 4.36 1.4V8.02a4.28 4.28 0 0 1-3.41-2.2z"/></svg>
+        <span data-i18n="shareTiktok">TikTok</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n="footerDisclaimer">Esta lectura es una herramienta simbólica de reflexión personal inspirada en la tradición cabalística y la numerología. No constituye una ciencia exacta, diagnóstico psicológico ni predicción garantizada del futuro.</span>
+    <br><br>
+    <span class="footer-credit" data-i18n="footerCredit">✦ El Árbol de la Vida — creado por Sonia Nook ✦</span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+
+  let currentLang = 'es';
+  let lastReading = null;
+
+  // ---------- Textos de interfaz (bilingüe) ----------
+  const I18N = {
+    es: {
+      creditTag: 'Creado por <strong>Sonia Nook</strong>',
+      eyebrow: 'Cábala · Numerología del alma',
+      subtitle: 'Tu mapa cabalístico personal, trazado a partir de tu nombre y tu fecha de nacimiento.',
+      creatorLine: '✦ Una creación de Sonia Nook ✦',
+      introHeading: '¿Qué es el Árbol de la Vida?',
+      introPara1: 'En la Cábala, el <strong>Etz Chaim</strong> (Árbol de la Vida) es un mapa de diez centros de energía llamados <strong>sefirot</strong>, unidos por veintidós senderos. Se organizan en tres columnas: la de la <strong>Misericordia</strong> (derecha), la del <strong>Rigor</strong> (izquierda) y la del <strong>Equilibrio</strong> (centro).',
+      introPara2: 'Cada persona, según esta tradición simbólica, resuena con ciertas sefirot más que con otras. Esta app calcula tres números a partir de tus datos y los ubica en el árbol para ofrecerte una lectura de autoconocimiento, explicada de forma sencilla para quienes recién se acercan a este tema.',
+      introPara3: 'Más abajo encontrarás también las fechas sagradas del calendario hebreo para 2026 y 2027, una guía sobre las heridas del alma y su sanación, y la virtud que te corresponde cultivar según tu lectura personal.',
+      introPara4: 'Al final de tu lectura individual podrás descargar un <strong>PDF completo y personalizado</strong> con el dibujo de tu Árbol de la Vida, el símbolo y el propósito de cada sefirá, tu Año Personal 2026-2027 y tu síntesis integrada, listo para guardar o imprimir.',
+      pillarRight: 'Columna derecha · Misericordia',
+      pillarCenter: 'Columna central · Equilibrio',
+      pillarLeft: 'Columna izquierda · Rigor',
+      guideHeading: 'Guía para principiantes: la Kabbálah paso a paso',
+      guideIntro: 'Si es la primera vez que te acercas a este tema, empieza por aquí. Toca cada pregunta para abrirla.',
+      g1Title:'¿Qué es la Kabbálah?',
+      g1Body:'La Kabbálah (también escrita Cábala o Qabalah) es una tradición mística judía muy antigua que intenta explicar cómo lo infinito e incomprensible —llamado <strong>Ein Sof</strong>, "lo Sin Límite"— se despliega paso a paso hasta convertirse en el mundo físico que conocemos. El Árbol de la Vida es el mapa que representa ese despliegue: diez estaciones de energía por las que pasa la creación, desde la idea más pura hasta la materia concreta.',
+      g1Body2:'No hace falta ser religioso ni experto para usarla como herramienta de autoconocimiento: muchas personas la emplean simplemente como un lenguaje simbólico para reflexionar sobre su personalidad y su camino de vida, igual que se usa la astrología o el tarot.',
+      g2Title:'Las diez sefirot: ¿qué son exactamente?',
+      g2Body:'Cada <strong>sefirá</strong> (plural: sefirot) es como una "estación de energía" con una personalidad propia: una representa la voluntad pura, otra la sabiduría intuitiva, otra la disciplina, otra el amor incondicional, y así sucesivamente. Juntas describen todos los matices de la experiencia humana. Más abajo en esta página puedes ver las diez completas, con su significado, su virtud y su reto.',
+      g3Title:'Las tres columnas del árbol',
+      g3Body:'Las sefirot no están sueltas: se organizan en tres columnas verticales.',
+      g3Li1:'<strong>Columna derecha — Misericordia:</strong> la energía que expande, da y crece (Chokmah, Chesed, Netzach).',
+      g3Li2:'<strong>Columna izquierda — Rigor:</strong> la energía que contiene, ordena y pone límites (Binah, Gevurah, Hod).',
+      g3Li3:'<strong>Columna central — Equilibrio:</strong> el punto medio que armoniza a las otras dos (Keter, Tiferet, Yesod, Malkuth).',
+      g3Body2:'Ninguna columna es "mejor" que otra: una vida equilibrada necesita tanto la expansión como el límite.',
+      g4Title:'Los cuatro mundos',
+      g4Body:'La tradición cabalística explica que el árbol completo se repite en cuatro niveles o "mundos", cada vez más densos, desde la idea pura hasta la materia:',
+      g4Li1:'<strong>Atzilut (Emanación):</strong> el mundo de la energía divina pura, aún sin forma.',
+      g4Li2:'<strong>Beriá (Creación):</strong> donde surge la primera idea o intención.',
+      g4Li3:'<strong>Yetzirá (Formación):</strong> donde la idea toma forma emocional y mental.',
+      g4Li4:'<strong>Asiá (Acción):</strong> el mundo físico y concreto en el que vivimos día a día.',
+      g4Body2:'Cuando esta app habla de "Malkuth" como el punto donde todo "se manifiesta", se refiere justamente a este último mundo: Asiá, lo tangible.',
+      g5Title:'¿Cómo se calcula mi lectura personal?',
+      g5Body:'Esta app traduce tu nombre y tu fecha de nacimiento en tres números, siguiendo el sistema numerológico que asigna un valor a cada letra:',
+      g5Li1:'<strong>Camino de Vida:</strong> se calcula sumando todos los dígitos de tu fecha de nacimiento. Representa tu propósito de fondo.',
+      g5Li2:'<strong>Expresión:</strong> se calcula sumando el valor numérico de todas las letras de tu nombre completo. Representa cómo te manifiestas ante el mundo.',
+      g5Li3:'<strong>Deseo del Alma:</strong> se calcula sumando solo las vocales de tu nombre. Representa lo que anhelas en tu interior.',
+      g5Body2:'Cada número (del 1 al 9, con algunas excepciones llamadas "números maestros": 11, 22 y 33) corresponde a una sefirá del árbol. Así, tu lectura ilumina tres puntos distintos del árbol, más Malkuth, que siempre se incluye como el lugar donde todo se vuelve realidad concreta.',
+      g6Title:'Fechas sagradas de la Cábala 2026-2027',
+      g6Body:'El calendario hebreo marca días de especial fuerza espiritual, ideales para la reflexión, la renovación y el trabajo interior con tu Árbol de la Vida. Estas son las fechas principales para los próximos dos años (fuera de Israel):',
+      g6Li1:'<strong>Purim 2026:</strong> 2-3 de marzo · <strong>Purim 2027:</strong> 22-23 de marzo — la alegría que transforma la amenaza en fiesta.',
+      g6Li2:'<strong>Pésaj (Pascua) 2026:</strong> 2-9 de abril · <strong>Pésaj 2027:</strong> 21-29 de abril — la liberación del alma esclavizada.',
+      g6Li3:'<strong>Lag BaÓmer 2026:</strong> 5 de mayo — pausa festiva en el camino de la disciplina interior.',
+      g6Li4:'<strong>Shavuot 2026:</strong> 22 de mayo · <strong>Shavuot 2027:</strong> 11-12 de junio — la entrega de la sabiduría.',
+      g6Li5:'<strong>Tisha B\'Av 2026:</strong> 23 de julio · <strong>Tisha B\'Av 2027:</strong> 11-12 de agosto — día de duelo y de mirar de frente lo roto.',
+      g6Li6:'<strong>Rosh Hashaná (Año Nuevo) 2026:</strong> 12-13 de septiembre · <strong>2027:</strong> 1-3 de octubre — el reinicio del ciclo.',
+      g6Li7:'<strong>Yom Kipur 2026:</strong> 21 de septiembre · <strong>2027:</strong> 10-11 de octubre — el día del perdón y el ajuste de cuentas con el alma.',
+      g6Li8:'<strong>Sucot 2026:</strong> 26 de septiembre - 3 de octubre · <strong>2027:</strong> 16-22 de octubre — la fragilidad y la protección.',
+      g6Li9:'<strong>Simjat Torá 2026:</strong> 4 de octubre · <strong>2027:</strong> 24 de octubre — la alegría del conocimiento recibido.',
+      g6Li10:'<strong>Janucá 2026:</strong> 4-12 de diciembre · <strong>2027-2028:</strong> 25 de diciembre - 1 de enero — la luz que resiste a la oscuridad.',
+      g6Note:'Fechas para la diáspora (fuera de Israel). El calendario hebreo comienza cada día al anochecer del día anterior.',
+      g7Title:'Las heridas del alma y su sanación',
+      g7Intro:'Además del mapa de las sefirot, muchas tradiciones de trabajo interior reconocen cinco heridas emocionales profundas que todos llevamos en distinta medida. Reconocerlas es el primer paso para sanarlas:',
+      g7Li1:'<strong>Rechazo:</strong> el miedo a no ser aceptado tal como eres. Sana al practicar la autoaceptación y permitirte ocupar espacio sin pedir permiso.',
+      g7Li2:'<strong>Abandono:</strong> el miedo a quedarte solo/a. Sana al construir una relación estable contigo mismo/a, de modo que la compañía externa deje de ser una necesidad urgente.',
+      g7Li3:'<strong>Humillación:</strong> el miedo a ser juzgado o avergonzado. Sana al practicar la dignidad propia y soltar la necesidad de aprobación constante.',
+      g7Li4:'<strong>Traición:</strong> el miedo a que rompan tu confianza. Sana al aprender a confiar de nuevo poco a poco, sin proyectar heridas pasadas en vínculos nuevos.',
+      g7Li5:'<strong>Injusticia:</strong> el miedo a no ser tratado con equidad. Sana al practicar la flexibilidad y soltar la rigidez del "todo debe ser perfecto".',
+      g7Body2:'En el lenguaje del árbol, estas heridas suelen manifestarse cuando una sefirá está en desequilibrio: por ejemplo, un exceso de Gevurah (rigor) sin el contrapeso de Chesed (misericordia) puede endurecer una herida de injusticia. Reconocer en qué sefirá se concentra tu energía —a través de tu lectura personal— te da pistas sobre qué virtud cultivar para sanar.',
+      g7Note:'Esta información es una herramienta de reflexión simbólica y no sustituye el acompañamiento de un profesional de la salud mental. Si una herida emocional te afecta profundamente en tu día a día, te animamos a buscar apoyo terapéutico.',
+      formHeading: 'Calcula tu lectura',
+      formPara: 'Necesitamos tu nombre, tus dos apellidos (tal como te llamas, sin apodos) y tu fecha de nacimiento.',
+      labelFirstName: 'Nombre',
+      labelLastName1: 'Primer apellido',
+      labelLastName2: 'Segundo apellido',
+      labelDate: 'Fecha de nacimiento',
+      buttonReveal: 'Revelar mi Árbol',
+      errorMsg: 'Por favor completa tu nombre, tus dos apellidos y tu fecha de nacimiento.',
+      synthesisHeading: 'Tu lectura integrada',
+      personalYearHeading: 'Tu Año Personal 2026 y 2027',
+      personalYearIntro: 'Además de tu lectura del árbol, la numerología calcula un «año personal» según tu fecha de nacimiento: un ciclo del 1 al 9 que marca el tono general de cada año y te ayuda a saber en qué conviene poner el foco.',
+      personalYearLabel: 'Año personal',
+      favorableDaysLabel: 'Días favorables',
+      ofEachMonth: 'de cada mes',
+      downloadPdfBtn: '📄 Descargar mi Árbol en PDF',
+      allSefirotHeading: 'El árbol completo, sefirá por sefirá',
+      allSefirotPara: 'Para que puedas explorar el resto del árbol, no solo tus tres puntos destacados:',
+      lettersHeading: 'Los 22 senderos: las letras hebreas',
+      lettersPara: 'Además de las diez sefirot, la tradición cabalística describe 22 senderos que las conectan, cada uno asociado a una letra del alefato hebreo. Son los caminos que recorre la energía entre un centro y otro.',
+      footerDisclaimer: 'Esta lectura es una herramienta simbólica de reflexión personal inspirada en la tradición cabalística y la numerología. No constituye una ciencia exacta, diagnóstico psicológico ni predicción garantizada del futuro.',
+      footerCredit: '✦ El Árbol de la Vida — creado por Sonia Nook ✦',
+      aspectLifePath: 'Camino de Vida · desde tu fecha de nacimiento',
+      aspectExpression: 'Expresión · desde tu nombre completo',
+      aspectSoulUrge: 'Deseo del Alma · desde las vocales de tu nombre',
+      virtudLabel:'Virtud', retoLabel:'Reto', keywordsLabel:'Palabras clave', numberPrefix:'nº', symbolLabel:'Símbolo', purposeLabel:'Propósito',
+      masterFlag:(m)=>`Número maestro ${m} — energía amplificada, exige más disciplina para sostenerla`,
+      legendLifePath:'Camino de Vida', legendExpression:'Expresión', legendSoulUrge:'Deseo del Alma', legendManifest:'Manifestación',
+      pillarLabel:'Columna',
+      paywallEyebrow:'Levanta tu Árbol de la Vida',
+      paywallPriceSmall:'pago único, con tarjeta, vía PayPal',
+      paywallMethodLabelPaypal:'Pago seguro con tarjeta a través de PayPal',
+      orLabel:'o también por',
+      paywallMethodLabelBizum:'Bizum',
+      copyBtn:'Copiar número',
+      copiedTag:'¡Copiado!',
+      paywallConcept:'Envía 6€ con el concepto "Árbol de la Vida" y luego pulsa "Ya pagué, continuar"',
+      payWithCardBtn:'Pagar 6€ con tarjeta',
+      confirmPaidBtn:'Ya pagué, continuar',
+      paywallNote:'Al pulsar "Pagar", se abrirá PayPal en una pestaña nueva para completar el pago de forma segura (no necesitas tener cuenta de PayPal, puedes pagar como invitado con tarjeta). Al terminar, vuelve aquí y pulsa "Ya pagué, continuar".',
+      paywallDesc:'Agradezco de corazón tu intercambio de energía, que me permite seguir trabajando para compartir con el mundo mi conocimiento a través de libros y audios sobre el conocimiento ancestral sagrado más importante de la historia.',
+      bioLine:'Terapeuta holística · Levanto árboles de vida y acompaño tu proceso de transformación.',
+      shareInviteFooter:'Escríbenos o síguenos',
+      shareEmail:'Email',
+      shareTiktok:'TikTok',
+    },
+    en: {
+      creditTag: 'Created by <strong>Sonia Nook</strong>',
+      eyebrow: 'Kabbalah · Numerology of the Soul',
+      subtitle: 'Your personal kabbalistic map, drawn from your name and date of birth.',
+      creatorLine: '✦ A creation by Sonia Nook ✦',
+      introHeading: 'What is the Tree of Life?',
+      introPara1: 'In Kabbalah, the <strong>Etz Chaim</strong> (Tree of Life) is a map of ten centers of energy called <strong>sefirot</strong>, joined by twenty-two paths. They are arranged in three pillars: <strong>Mercy</strong> (right), <strong>Severity</strong> (left), and <strong>Balance</strong> (center).',
+      introPara2: 'According to this symbolic tradition, each person resonates more with certain sefirot than others. This app calculates three numbers from your data and places them on the tree to offer you a reading for self-knowledge, explained simply for beginners.',
+      introPara3: 'Further down you\'ll also find the sacred Hebrew calendar dates for 2026 and 2027, a guide to the wounds of the soul and how to heal them, and the virtue you\'re called to cultivate according to your personal reading.',
+      introPara4: 'At the end of your individual reading you can download a <strong>complete, personalized PDF</strong> with a drawing of your Tree of Life, the symbol and purpose of each sefirah, your Personal Year 2026-2027, and your integrated synthesis, ready to save or print.',
+      pillarRight: 'Right Pillar · Mercy',
+      pillarCenter: 'Central Pillar · Balance',
+      pillarLeft: 'Left Pillar · Severity',
+      guideHeading: 'Beginner\'s guide: Kabbalah step by step',
+      guideIntro: 'If this is your first time exploring this topic, start here. Tap each question to open it.',
+      g1Title:'What is Kabbalah?',
+      g1Body:'Kabbalah is an ancient Jewish mystical tradition that tries to explain how the infinite and incomprehensible —called <strong>Ein Sof</strong>, "the Limitless"— unfolds step by step into the physical world we know. The Tree of Life is the map representing that unfolding: ten stations of energy that creation passes through, from the purest idea to concrete matter.',
+      g1Body2:'You don\'t need to be religious or an expert to use it as a tool for self-knowledge: many people simply use it as a symbolic language to reflect on their personality and life path, much like astrology or tarot.',
+      g2Title:'The ten sefirot: what exactly are they?',
+      g2Body:'Each <strong>sefirah</strong> (plural: sefirot) is like an "energy station" with its own personality: one represents pure will, another intuitive wisdom, another discipline, another unconditional love, and so on. Together they describe every nuance of human experience. Further down this page you can see all ten, with their meaning, virtue, and challenge.',
+      g3Title:'The three pillars of the tree',
+      g3Body:'The sefirot aren\'t scattered at random: they are organized into three vertical pillars.',
+      g3Li1:'<strong>Right Pillar — Mercy:</strong> the energy that expands, gives, and grows (Chokmah, Chesed, Netzach).',
+      g3Li2:'<strong>Left Pillar — Severity:</strong> the energy that contains, orders, and sets limits (Binah, Gevurah, Hod).',
+      g3Li3:'<strong>Central Pillar — Balance:</strong> the midpoint that harmonizes the other two (Keter, Tiferet, Yesod, Malkuth).',
+      g3Body2:'No pillar is "better" than another: a balanced life needs both expansion and limits.',
+      g4Title:'The four worlds',
+      g4Body:'Kabbalistic tradition explains that the whole tree repeats across four increasingly dense levels, or "worlds," from pure idea to matter:',
+      g4Li1:'<strong>Atziluth (Emanation):</strong> the world of pure divine energy, still without form.',
+      g4Li2:'<strong>Beriah (Creation):</strong> where the first idea or intention arises.',
+      g4Li3:'<strong>Yetzirah (Formation):</strong> where the idea takes emotional and mental shape.',
+      g4Li4:'<strong>Assiah (Action):</strong> the physical, concrete world we live in day to day.',
+      g4Body2:'When this app refers to "Malkuth" as the point where everything "manifests," it is referring precisely to this last world: Assiah, the tangible.',
+      g5Title:'How is my personal reading calculated?',
+      g5Body:'This app translates your name and date of birth into three numbers, following the numerology system that assigns a value to each letter:',
+      g5Li1:'<strong>Life Path:</strong> calculated by adding up all the digits of your birth date. It represents your underlying purpose.',
+      g5Li2:'<strong>Expression:</strong> calculated by adding the numeric value of every letter in your full name. It represents how you show up in the world.',
+      g5Li3:'<strong>Soul Urge:</strong> calculated using only the vowels in your name. It represents your deepest inner longing.',
+      g5Body2:'Each number (1 through 9, with a few exceptions called "master numbers": 11, 22, and 33) corresponds to a sefirah on the tree. So your reading lights up three distinct points on the tree, plus Malkuth, which is always included as the place where everything becomes concrete reality.',
+      g6Title:'Sacred Kabbalah dates 2026-2027',
+      g6Body:'The Hebrew calendar marks days of special spiritual power, ideal for reflection, renewal, and inner work with your Tree of Life. Here are the main dates for the next two years (Diaspora):',
+      g6Li1:'<strong>Purim 2026:</strong> March 2-3 · <strong>Purim 2027:</strong> March 22-23 — the joy that turns threat into celebration.',
+      g6Li2:'<strong>Passover 2026:</strong> April 2-9 · <strong>Passover 2027:</strong> April 21-29 — the liberation of the enslaved soul.',
+      g6Li3:'<strong>Lag BaOmer 2026:</strong> May 5 — a festive pause on the path of inner discipline.',
+      g6Li4:'<strong>Shavuot 2026:</strong> May 22 · <strong>Shavuot 2027:</strong> June 11-12 — the giving of wisdom.',
+      g6Li5:'<strong>Tisha B\'Av 2026:</strong> July 23 · <strong>Tisha B\'Av 2027:</strong> August 11-12 — a day of mourning and facing what is broken.',
+      g6Li6:'<strong>Rosh Hashanah (New Year) 2026:</strong> September 12-13 · <strong>2027:</strong> October 1-3 — the restart of the cycle.',
+      g6Li7:'<strong>Yom Kippur 2026:</strong> September 21 · <strong>2027:</strong> October 10-11 — the day of forgiveness and reckoning with the soul.',
+      g6Li8:'<strong>Sukkot 2026:</strong> September 26 - October 3 · <strong>2027:</strong> October 16-22 — fragility and shelter.',
+      g6Li9:'<strong>Simchat Torah 2026:</strong> October 4 · <strong>2027:</strong> October 24 — the joy of received knowledge.',
+      g6Li10:'<strong>Hanukkah 2026:</strong> December 4-12 · <strong>2027-2028:</strong> December 25 - January 1 — the light that resists darkness.',
+      g6Note:'Dates for the Diaspora (outside Israel). The Hebrew calendar day begins at nightfall of the previous evening.',
+      g7Title:'The wounds of the soul and how to heal them',
+      g7Intro:'Beyond the map of the sefirot, many inner-work traditions recognize five deep emotional wounds we all carry to some degree. Recognizing them is the first step toward healing:',
+      g7Li1:'<strong>Rejection:</strong> the fear of not being accepted as you are. Heal by practicing self-acceptance and allowing yourself to take up space without asking permission.',
+      g7Li2:'<strong>Abandonment:</strong> the fear of being left alone. Heal by building a stable relationship with yourself, so external company stops being an urgent need.',
+      g7Li3:'<strong>Humiliation:</strong> the fear of being judged or shamed. Heal by practicing self-dignity and releasing the need for constant approval.',
+      g7Li4:'<strong>Betrayal:</strong> the fear of having your trust broken. Heal by learning to trust again gradually, without projecting past wounds onto new bonds.',
+      g7Li5:'<strong>Injustice:</strong> the fear of not being treated fairly. Heal by practicing flexibility and releasing the rigidity of "everything must be perfect".',
+      g7Body2:'In the language of the tree, these wounds often show up when a sefirah is out of balance: for example, an excess of Gevurah (severity) without the counterweight of Chesed (mercy) can harden a wound of injustice. Recognizing which sefirah your energy concentrates in —through your personal reading— gives you clues about which virtue to cultivate in order to heal.',
+      g7Note:'This information is a symbolic reflection tool and does not replace the support of a mental health professional. If an emotional wound deeply affects your daily life, we encourage you to seek therapeutic support.',
+      formHeading: 'Calculate your reading',
+      formPara: 'We need your first name, both surnames (as you\'re actually called, no nicknames), and your date of birth.',
+      labelFirstName: 'First name',
+      labelLastName1: 'First surname',
+      labelLastName2: 'Second surname',
+      labelDate: 'Date of birth',
+      buttonReveal: 'Reveal my Tree',
+      errorMsg: 'Please fill in your first name, both surnames, and your date of birth.',
+      synthesisHeading: 'Your integrated reading',
+      personalYearHeading: 'Your Personal Year 2026 and 2027',
+      personalYearIntro: 'Beyond your tree reading, numerology calculates a «personal year» from your birth date: a cycle from 1 to 9 that sets the general tone of each year and helps you know where to focus.',
+      personalYearLabel: 'Personal year',
+      favorableDaysLabel: 'Favorable days',
+      ofEachMonth: 'of each month',
+      downloadPdfBtn: '📄 Download my Tree as PDF',
+      allSefirotHeading: 'The complete tree, sefirah by sefirah',
+      allSefirotPara: 'So you can explore the rest of the tree, not just your three highlighted points:',
+      lettersHeading: 'The 22 paths: the Hebrew letters',
+      lettersPara: 'Besides the ten sefirot, kabbalistic tradition describes 22 paths connecting them, each associated with a letter of the Hebrew alphabet. These are the routes energy travels between one center and another.',
+      footerDisclaimer: 'This reading is a symbolic tool for personal reflection inspired by kabbalistic tradition and numerology. It is not an exact science, a psychological diagnosis, or a guaranteed prediction of the future.',
+      footerCredit: '✦ The Tree of Life — created by Sonia Nook ✦',
+      aspectLifePath: 'Life Path · from your date of birth',
+      aspectExpression: 'Expression · from your full name',
+      aspectSoulUrge: 'Soul Urge · from the vowels in your name',
+      virtudLabel:'Virtue', retoLabel:'Challenge', keywordsLabel:'Keywords', numberPrefix:'no.', symbolLabel:'Symbol', purposeLabel:'Purpose',
+      masterFlag:(m)=>`Master number ${m} — amplified energy, requires more discipline to sustain`,
+      legendLifePath:'Life Path', legendExpression:'Expression', legendSoulUrge:'Soul Urge', legendManifest:'Manifestation',
+      pillarLabel:'Pillar',
+      paywallEyebrow:'Raise your Tree of Life',
+      paywallPriceSmall:'one-time payment, by card, via PayPal',
+      paywallDesc:'I wholeheartedly thank you for your energy exchange, which allows me to keep working to share with the world my knowledge through books and audios about the most important sacred ancestral knowledge in history.',
+      paywallMethodLabelPaypal:'Secure card payment via PayPal',
+      orLabel:'or also via',
+      paywallMethodLabelBizum:'Bizum',
+      copyBtn:'Copy number',
+      copiedTag:'Copied!',
+      paywallConcept:'Send 6€ with the note "Tree of Life" and then click "I already paid, continue"',
+      payWithCardBtn:'Pay 6€ by card',
+      confirmPaidBtn:'I already paid, continue',
+      paywallNote:'Clicking "Pay" opens PayPal in a new tab to complete payment securely (you don\'t need a PayPal account, you can pay as a guest by card). When done, come back here and click "I already paid, continue".',
+      bioLine:'Holistic therapist · I raise Trees of Life and accompany your process of transformation.',
+      shareInviteFooter:'Email us or follow us',
+      shareEmail:'Email',
+      shareTiktok:'TikTok',
+    }
+  };
+
+  function applyStaticI18n(){
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      const val = I18N[currentLang][key];
+      if(typeof val === 'string') el.innerHTML = val;
+    });
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('.lang-btn').forEach(b=>{
+      b.classList.toggle('active', b.getAttribute('data-lang')===currentLang);
+    });
+  }
+
+  // ---------- Datos de las 10 Sefirot (bilingüe) ----------
+  const SEFIROT = [
+    { n:1, name:"Keter", heb:"כתר", color:"#f7efc8",
+      es:{title:"Corona", simbolo:"La Corona de luz blanca, el punto invisible más allá de toda forma", proposito:"Conectar con tu propósito más trascendente: el «para qué» último de tu existencia, antes de cualquier plan concreto.", desc:"Keter es la Corona: la voluntad más pura y el propósito que da origen a todo lo demás. Representa la chispa de intención antes de que tome forma, el instante silencioso en que algo decide existir. En la lectura personal, Keter señala una conexión con un propósito que trasciende lo material: una vocación, una llamada interior o una sensación de estar aquí «para algo más grande». Quien resuena con esta sefirá suele sentir, en momentos de calma, un contacto con lo trascendente que no siempre sabe explicar con palabras, y que le impulsa a buscar sentido más allá de lo inmediato.", virtud:"Humildad trascendente", reto:"Desconexión de lo cotidiano", keywords:["propósito superior","unidad","voluntad pura"]},
+      en:{title:"Crown", simbolo:"The Crown of white light, the invisible point beyond all form", proposito:"Connect with your most transcendent purpose: the ultimate «why» of your existence, before any concrete plan.", desc:"Keter is the Crown: the purest will and the purpose from which everything else originates. It represents the spark of intention before it takes form, the silent instant in which something decides to exist. In a personal reading, Keter points to a connection with a purpose beyond the material: a calling, an inner summons, or a sense of being here «for something greater». Those who resonate with this sefirah often feel, in quiet moments, a contact with the transcendent that is hard to put into words, and that pushes them to seek meaning beyond the immediate.", virtud:"Transcendent humility", reto:"Disconnection from everyday life", keywords:["higher purpose","unity","pure will"]} },
+    { n:2, name:"Chokmah", heb:"חכמה", color:"#7fb3e0",
+      es:{title:"Sabiduría", simbolo:"El destello repentino, la línea recta de luz, el Padre cósmico", proposito:"Activar la visión y la inspiración que impulsan los comienzos: la chispa que abre caminos nuevos antes de que existan mapas.", desc:"Chokmah es la sabiduría intuitiva y la chispa creativa repentina: la idea que llega antes de ser pensada, el relámpago de comprensión que aparece completo, sin pasos previos. Es energía expansiva, masculina y visionaria en el sentido simbólico del término: la fuerza que se lanza hacia adelante sin todavía saber exactamente el «cómo». Quien resuena con Chokmah suele tener ideas brillantes con facilidad, entusiasmo contagioso y una capacidad natural para ver posibilidades donde otros ven solo obstáculos. El reto está en darle después una estructura (que aporta Binah), para que esas ideas no se queden solo en el aire.", virtud:"Inspiración e intuición", reto:"Dispersión, ideas que nunca aterrizan", keywords:["intuición","visión","chispa creativa"]},
+      en:{title:"Wisdom", simbolo:"The sudden flash, the straight line of light, the cosmic Father", proposito:"Activate the vision and inspiration that drive new beginnings: the spark that opens paths before maps exist.", desc:"Chokmah is intuitive wisdom and the sudden creative spark: the idea that arrives before it's even thought through, the flash of understanding that appears whole, without prior steps. It is expansive, visionary energy: the force that leaps forward without yet knowing exactly the «how». Those who resonate with Chokmah tend to have brilliant ideas easily, contagious enthusiasm, and a natural ability to see possibilities where others see only obstacles. The challenge is giving those ideas structure afterward (which Binah provides), so they don't stay merely in the air.", virtud:"Inspiration and intuition", reto:"Scattered ideas that never land", keywords:["intuition","vision","creative spark"]} },
+    { n:3, name:"Binah", heb:"בינה", color:"#a97fe0",
+      es:{title:"Entendimiento", simbolo:"El útero oscuro y fértil, el mar profundo, la Gran Madre", proposito:"Dar forma y madurar lo que Chokmah inspira: convertir la chispa creativa en un proceso comprensible y sólido.", desc:"Binah es el entendimiento profundo, la Gran Madre que da forma y estructura a la idea repentina de Chokmah. Es la capacidad de comprender procesos completos, no solo datos sueltos: de ver el patrón detrás de los hechos y sostenerlo con paciencia hasta que madure. Quien resuena con Binah suele ser alguien reflexivo, capaz de escuchar en profundidad y de dar contención emocional a quienes lo rodean, como una madre que sabe esperar el tiempo justo de cada proceso. El reto llega cuando esa profundidad se vuelve rigidez, o cuando el análisis se alarga tanto que impide actuar.", virtud:"Discernimiento y paciencia", reto:"Rigidez o exceso de análisis", keywords:["comprensión","estructura","paciencia"]},
+      en:{title:"Understanding", simbolo:"The dark and fertile womb, the deep sea, the Great Mother", proposito:"Shape and mature what Chokmah inspires: turning the creative spark into an understandable, solid process.", desc:"Binah is deep understanding, the Great Mother who gives shape and structure to Chokmah's sudden idea. It is the capacity to grasp whole processes, not just isolated facts: to see the pattern behind events and hold it patiently until it matures. Those who resonate with Binah tend to be reflective, able to listen deeply and offer emotional containment to those around them, like a mother who knows how to wait for each process's right timing. The challenge comes when that depth turns into rigidity, or when analysis drags on so long it prevents action.", virtud:"Discernment and patience", reto:"Rigidity or over-analysis", keywords:["comprehension","structure","patience"]} },
+    { n:4, name:"Chesed", heb:"חסד", color:"#5aa3f0",
+      es:{title:"Misericordia", simbolo:"El brazo extendido, el agua que fluye sin obstáculos", proposito:"Expandir el amor, la generosidad y la confianza hacia los demás, sin condiciones ni cálculo.", desc:"Chesed es la bondad expansiva, el amor que se da sin condiciones y la generosidad natural. Es la energía de crecimiento y apertura hacia los demás: la mano que se tiende, el abrazo que no pregunta antes de dar. Quien resuena con Chesed suele ser una persona cálida, generosa y con una capacidad especial para hacer sentir bienvenido a cualquiera, sin importar cuánto tiempo lleve conociéndolo. Es la energía del maestro, del anfitrión y del sanador que da desde la abundancia. Su reto aparece cuando esa entrega deja de tener límites, y la persona da tanto que se olvida de cuidarse a sí misma, o se vuelve ingenua ante quienes se aprovechan de su bondad.", virtud:"Compasión genuina", reto:"Falta de límites, ingenuidad", keywords:["generosidad","expansión","amor incondicional"]},
+      en:{title:"Mercy", simbolo:"The extended arm, water flowing without obstacles", proposito:"Expand love, generosity, and trust toward others, without conditions or calculation.", desc:"Chesed is expansive kindness, unconditional love, and natural generosity. It is the energy of growth and openness toward others: the hand that reaches out, the embrace that doesn't ask before giving. Those who resonate with Chesed tend to be warm, generous people with a special ability to make anyone feel welcome, regardless of how long they've known them. It is the energy of the teacher, the host, and the healer who gives from abundance. The challenge appears when that giving loses its limits, and the person gives so much they forget to care for themselves, or becomes naive toward those who take advantage of their kindness.", virtud:"Genuine compassion", reto:"Lack of boundaries, naivety", keywords:["generosity","expansion","unconditional love"]} },
+    { n:5, name:"Gevurah", heb:"גבורה", color:"#e2574c",
+      es:{title:"Rigor / Fuerza", simbolo:"La espada, el fuego que poda lo que sobra", proposito:"Poner límites sanos, sostener la disciplina y proteger lo que Chesed ha expandido.", desc:"Gevurah es la fuerza que pone límites, la disciplina y el juicio necesarios para dar forma y proteger lo que Chesed expande. Es coraje para decir «no», para sostener una postura incómoda cuando hace falta, y para podar lo que ya no sirve, igual que un jardinero recorta las ramas para que el árbol crezca fuerte. Quien resuena con Gevurah suele tener una gran capacidad de disciplina, determinación y sentido de la justicia: es quien pone orden cuando todo se dispersa. El reto llega cuando ese rigor se vuelve dureza, cuando los límites se convierten en muros, o cuando la exigencia hacia uno mismo o hacia los demás deja de tener compasión.", virtud:"Disciplina y valentía", reto:"Dureza excesiva, rigidez", keywords:["límites","disciplina","justicia"]},
+      en:{title:"Severity / Strength", simbolo:"The sword, the fire that prunes what is excess", proposito:"Set healthy boundaries, uphold discipline, and protect what Chesed has expanded.", desc:"Gevurah is the force that sets limits, the discipline and judgment needed to shape and protect what Chesed expands. It is the courage to say «no», to hold an uncomfortable position when necessary, and to prune what no longer serves, just as a gardener trims branches so the tree grows strong. Those who resonate with Gevurah tend to have great capacity for discipline, determination, and a sense of justice: they're the ones who bring order when everything scatters. The challenge comes when that severity turns into harshness, when limits become walls, or when the demands placed on oneself or others lose their compassion.", virtud:"Discipline and courage", reto:"Excessive harshness, rigidity", keywords:["limits","discipline","justice"]} },
+    { n:6, name:"Tiferet", heb:"תפארת", color:"#e8b03c",
+      es:{title:"Belleza / Armonía", simbolo:"El sol dorado, el corazón que late en el centro del árbol", proposito:"Integrar los opuestos —expansión y límite, mente y emoción— desde la compasión equilibrada.", desc:"Tiferet es el corazón del árbol: el punto de equilibrio entre la expansión de Chesed y el límite de Gevurah, entre la mente y las emociones. La belleza que nace de integrar los opuestos, sin quedarse atrapado en ninguno de los extremos. Quien resuena con Tiferet suele ser alguien equilibrado, con una presencia armoniosa que inspira confianza y calidez a partes iguales; alguien capaz de ver la belleza y el sentido incluso en lo difícil. Es la energía del líder compasivo, del artista que encuentra la proporción justa. El reto llega cuando esa búsqueda de armonía se convierte en necesidad de agradar o en un orgullo sutil por ser «el equilibrado» de todos.", virtud:"Armonía y compasión equilibrada", reto:"Orgullo o necesidad de aprobación", keywords:["equilibrio","corazón","integración"]},
+      en:{title:"Beauty / Harmony", simbolo:"The golden sun, the heart beating at the center of the tree", proposito:"Integrate the opposites —expansion and limit, mind and emotion— from balanced compassion.", desc:"Tiferet is the heart of the tree: the balance point between Chesed's expansion and Gevurah's limit, between mind and emotion. The beauty born from integrating opposites, without getting trapped in either extreme. Those who resonate with Tiferet tend to be balanced people, with a harmonious presence that inspires trust and warmth in equal measure; someone capable of seeing beauty and meaning even in what is difficult. It is the energy of the compassionate leader, the artist who finds just the right proportion. The challenge comes when that search for harmony turns into a need to please, or a subtle pride in being «the balanced one».", virtud:"Balanced harmony and compassion", reto:"Pride or need for approval", keywords:["balance","heart","integration"]} },
+    { n:7, name:"Netzach", heb:"נצח", color:"#3fae6e",
+      es:{title:"Victoria / Eternidad", simbolo:"La llama verde, el planeta Venus, el impulso que no se apaga", proposito:"Sostener la pasión y la perseverancia creativa a largo plazo, incluso frente a los obstáculos.", desc:"Netzach es la pasión, la emoción que impulsa a perseverar y crear. Es la fuerza vital, artística y resistente que no se rinde ante los obstáculos, la que sigue intentándolo una y otra vez porque cree profundamente en lo que hace. Quien resuena con Netzach suele tener una vena artística marcada, una capacidad natural para inspirar a otros con su entusiasmo, y una resistencia emocional que le permite levantarse tras cada caída. Es la energía del artista, del deportista y de quien persigue un sueño a largo plazo sin rendirse. El reto aparece cuando esa pasión se vuelve impulsividad, cuando las emociones nublan el juicio o cuando la persona se aferra a algo mucho después de que dejó de tener sentido.", virtud:"Perseverancia apasionada", reto:"Impulsividad emocional", keywords:["pasión","perseverancia","emoción creativa"]},
+      en:{title:"Victory / Eternity", simbolo:"The green flame, the planet Venus, the drive that never fades", proposito:"Sustain passion and creative perseverance over the long term, even in the face of obstacles.", desc:"Netzach is passion, the emotion that drives you to persevere and create. It is vital, artistic, resilient energy that doesn't give up in the face of obstacles, that keeps trying again and again because it deeply believes in what it's doing. Those who resonate with Netzach tend to have a marked artistic streak, a natural ability to inspire others with their enthusiasm, and an emotional resilience that lets them rise after every fall. It is the energy of the artist, the athlete, and anyone pursuing a long-term dream without giving up. The challenge appears when that passion turns into impulsiveness, when emotions cloud judgment, or when the person clings to something long after it stopped making sense.", virtud:"Passionate perseverance", reto:"Emotional impulsiveness", keywords:["passion","perseverance","creative emotion"]} },
+    { n:8, name:"Hod", heb:"הוד", color:"#e0863f",
+      es:{title:"Esplendor", simbolo:"El planeta Mercurio, el rayo intelectual que ordena el pensamiento", proposito:"Cultivar la claridad mental y la comunicación precisa: convertir la idea en palabra comprensible.", desc:"Hod es el intelecto, la palabra y la comunicación. Es la capacidad de analizar, ordenar y transmitir ideas con precisión y detalle, de encontrar la palabra exacta y la estructura lógica que hace comprensible lo complejo. Quien resuena con Hod suele destacar en el estudio, la escritura, la enseñanza o cualquier oficio que exija rigor mental y capacidad de explicar. Es la energía del maestro, del científico y del comunicador nato. El reto llega cuando el análisis se vuelve excesivo, cuando la persona se pierde revisando cada detalle y le cuesta decidir, o cuando la necesidad de tener razón se antepone a la escucha.", virtud:"Claridad mental", reto:"Exceso de análisis, indecisión", keywords:["intelecto","comunicación","análisis"]},
+      en:{title:"Splendor", simbolo:"The planet Mercury, the intellectual ray that orders thought", proposito:"Cultivate mental clarity and precise communication: turning an idea into understandable words.", desc:"Hod is intellect, language, and communication. It is the ability to analyze, organize, and convey ideas with precision and detail, to find the exact word and the logical structure that makes the complex understandable. Those who resonate with Hod tend to excel at study, writing, teaching, or any craft requiring mental rigor and the ability to explain. It is the energy of the teacher, the scientist, and the natural communicator. The challenge comes when analysis becomes excessive, when the person gets lost reviewing every detail and struggles to decide, or when the need to be right outweighs listening.", virtud:"Mental clarity", reto:"Over-analysis, indecision", keywords:["intellect","communication","analysis"]} },
+    { n:9, name:"Yesod", heb:"יסוד", color:"#8064c9",
+      es:{title:"Fundamento", simbolo:"La luna, el cimiento invisible bajo la superficie", proposito:"Integrar el subconsciente y los sueños, sosteniendo emocionalmente todo lo que se manifiesta arriba.", desc:"Yesod es el fundamento: el subconsciente, los sueños y el puente entre lo espiritual y lo físico. Es la base emocional que sostiene todo lo demás, la raíz invisible bajo la superficie que hace posible que el resto del árbol se sostenga en pie. Quien resuena con Yesod suele tener una vida interior rica, sueños vívidos, intuiciones fuertes y una sensibilidad especial hacia lo simbólico y lo energético; es la persona que «conecta» con facilidad con el estado de ánimo de un lugar o de otra persona. El reto aparece cuando esa sensibilidad se convierte en dependencia emocional, o cuando la persona se refugia tanto en su mundo interior o en ilusiones que le cuesta pisar la realidad concreta.", virtud:"Estabilidad emocional", reto:"Dependencia o vivir en ilusiones", keywords:["subconsciente","conexión","base emocional"]},
+      en:{title:"Foundation", simbolo:"The moon, the invisible foundation beneath the surface", proposito:"Integrate the subconscious and dreams, emotionally sustaining everything that manifests above.", desc:"Yesod is the foundation: the subconscious, dreams, and the bridge between the spiritual and the physical. It is the emotional base that supports everything else, the invisible root beneath the surface that allows the rest of the tree to stand. Those who resonate with Yesod tend to have a rich inner life, vivid dreams, strong intuitions, and a special sensitivity to the symbolic and the energetic; they're the kind of person who easily «picks up» on the mood of a place or another person. The challenge appears when that sensitivity turns into emotional dependency, or when the person takes refuge so deeply in their inner world or illusions that they struggle to stand on concrete reality.", virtud:"Emotional stability", reto:"Dependency or living in illusions", keywords:["subconscious","connection","emotional base"]} },
+    { n:10, name:"Malkuth", heb:"מלכות", color:"#c68a3d",
+      es:{title:"Reino", simbolo:"La tierra fértil, el mundo material tal y como se toca y se pisa", proposito:"Encarnar y hacer tangible en el día a día todo lo trabajado en las sefirot superiores.", desc:"Malkuth es el Reino: el plano físico donde todas las demás sefirot se manifiestan como realidad concreta. Es el cuerpo, la acción y el resultado tangible: el punto en el que la idea, la emoción y la intención dejan de ser potencial y se convierten en algo que se puede tocar, medir y vivir. En toda lectura personal, Malkuth aparece siempre iluminada, porque representa el terreno común donde tu Camino de Vida, tu Expresión y tu Deseo del Alma finalmente se encuentran y se hacen reales, día a día, decisión a decisión. Quien trabaja conscientemente esta sefirá aprende a valorar lo cotidiano, el cuerpo y los pequeños actos concretos como el lugar sagrado donde de verdad se transforma la vida.", virtud:"Presencia y gratitud", reto:"Materialismo o desconexión espiritual", keywords:["manifestación","cuerpo","resultado concreto"]},
+      en:{title:"Kingdom", simbolo:"The fertile earth, the material world as it is touched and walked upon", proposito:"Embody and make tangible, in daily life, everything worked through in the higher sefirot.", desc:"Malkuth is the Kingdom: the physical plane where all other sefirot manifest as concrete reality. It is the body, action, and tangible result: the point where idea, emotion, and intention stop being potential and become something you can touch, measure, and live. In every personal reading, Malkuth always appears lit up, because it represents the common ground where your Life Path, your Expression, and your Soul Urge finally meet and become real, day by day, decision by decision. Those who consciously work with this sefirah learn to value the everyday, the body, and small concrete acts as the sacred place where life truly transforms.", virtud:"Presence and gratitude", reto:"Materialism or spiritual disconnection", keywords:["manifestation","body","concrete result"]} },
+  ];
+
+  // Posiciones en el diagrama (viewBox 400x600) — árbol más amplio y espacioso
+  const POS = {
+    1:[200,42], 2:[320,110], 3:[80,110],
+    4:[320,250], 5:[80,250], 6:[200,320],
+    7:[320,422], 8:[80,422], 9:[200,485], 10:[200,562]
+  };
+  const PATHS = [
+    [1,2],[1,3],[1,6],[2,3],[2,4],[2,6],[3,5],[3,6],
+    [4,5],[4,6],[4,7],[5,6],[5,8],[6,7],[6,8],[6,9],
+    [7,8],[7,9],[7,10],[8,9],[8,10],[9,10]
+  ];
+
+  // Las 22 letras hebreas asociadas a cada uno de los 22 senderos (bilingüe)
+  const PATH_LETTERS = {
+    "1-2": { glyph:"א", name:"Aleph", es:"El buey / el aliento — comienzo absoluto, potencial puro antes de tomar forma.", en:"The ox / the breath — absolute beginning, pure potential before taking form." },
+    "1-3": { glyph:"ב", name:"Bet", es:"La casa — la voluntad consciente, el primer hogar de la idea.", en:"The house — conscious will, the first home of an idea." },
+    "1-6": { glyph:"ג", name:"Guimel", es:"El camello — puente entre lo oculto y lo manifiesto, intuición que atraviesa el desierto.", en:"The camel — a bridge between the hidden and the manifest, intuition crossing the desert." },
+    "2-3": { glyph:"ד", name:"Dalet", es:"La puerta — el umbral, la fertilidad de una idea que busca nacer.", en:"The door — the threshold, the fertility of an idea seeking to be born." },
+    "2-4": { glyph:"ו", name:"Vav", es:"El clavo — la conexión que une lo elevado con lo cotidiano.", en:"The nail — the connection joining the elevated with the everyday." },
+    "2-6": { glyph:"ה", name:"Heh", es:"La ventana — visión y revelación, la luz que entra desde afuera.", en:"The window — vision and revelation, light entering from outside." },
+    "3-5": { glyph:"ח", name:"Jet", es:"La cerca — protección, voluntad puesta en movimiento.", en:"The fence — protection, will set into motion." },
+    "3-6": { glyph:"ז", name:"Zayin", es:"La espada — discernimiento, el corte que permite decidir.", en:"The sword — discernment, the cut that allows a decision." },
+    "4-5": { glyph:"ט", name:"Tet", es:"La serpiente — fuerza interior silenciosa, coraje que no necesita mostrarse.", en:"The serpent — silent inner strength, courage that needs no display." },
+    "4-6": { glyph:"י", name:"Yod", es:"La mano — introspección, la semilla de toda acción futura.", en:"The hand — introspection, the seed of every future action." },
+    "4-7": { glyph:"כ", name:"Kaf", es:"La palma abierta — los ciclos, el giro de la fortuna.", en:"The open palm — cycles, the turning of fortune." },
+    "5-6": { glyph:"ל", name:"Lamed", es:"El aguijón — equilibrio, la justicia que corrige el rumbo.", en:"The ox-goad — balance, the justice that corrects the course." },
+    "5-8": { glyph:"מ", name:"Mem", es:"El agua — transformación profunda, la entrega a lo que fluye.", en:"The water — deep transformation, surrender to what flows." },
+    "6-7": { glyph:"נ", name:"Nun", es:"El pez — transmutación, un final que abre paso a algo nuevo.", en:"The fish — transmutation, an ending that opens the way to something new." },
+    "6-8": { glyph:"ע", name:"Ayin", es:"El ojo — la sombra propia, tentación y lucidez a la vez.", en:"The eye — one's own shadow, temptation and clarity at once." },
+    "6-9": { glyph:"ס", name:"Sámej", es:"El soporte — templanza, la paciencia que sostiene el proceso.", en:"The support — temperance, the patience that sustains the process." },
+    "7-8": { glyph:"פ", name:"Peh", es:"La boca — ruptura súbita, la verdad que finalmente se dice.", en:"The mouth — sudden rupture, the truth finally spoken." },
+    "7-9": { glyph:"צ", name:"Tzade", es:"El anzuelo — esperanza, la dirección que aparece después de una caída.", en:"The fish-hook — hope, the direction that appears after a fall." },
+    "7-10": { glyph:"ק", name:"Qof", es:"La nuca — lo oculto, el instinto y los miedos no resueltos.", en:"The back of the head — the hidden, instinct, and unresolved fears." },
+    "8-9": { glyph:"ר", name:"Resh", es:"La cabeza — claridad mental, vitalidad que se renueva.", en:"The head — mental clarity, renewing vitality." },
+    "8-10": { glyph:"ש", name:"Shin", es:"El diente — un despertar, un llamado interior que no se puede ignorar.", en:"The tooth — an awakening, an inner call that cannot be ignored." },
+    "9-10": { glyph:"ת", name:"Tav", es:"La marca — culminación, la integración total de todo el recorrido.", en:"The mark — culmination, the total integration of the whole journey." }
+  };
+
+  function buildTreeSVG(pathsGroupId, nodesGroupId, litSet){
+    const pg = document.getElementById(pathsGroupId);
+    const ng = document.getElementById(nodesGroupId);
+    pg.innerHTML=""; ng.innerHTML="";
+    PATHS.forEach(([a,b])=>{
+      const [x1,y1]=POS[a], [x2,y2]=POS[b];
+      const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+      line.setAttribute("x1",x1); line.setAttribute("y1",y1);
+      line.setAttribute("x2",x2); line.setAttribute("y2",y2);
+      let cls="path-line";
+      if(litSet && litSet.has(a) && litSet.has(b)) cls+=" lit";
+      line.setAttribute("class",cls);
+      pg.appendChild(line);
+    });
+    SEFIROT.forEach(s=>{
+      const [x,y]=POS[s.n];
+      const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+      const isLit = litSet && litSet.has(s.n);
+      g.setAttribute("class","sefira-node"+(isLit ? " lit":""));
+      g.style.color=s.color;
+      const r = isLit ? 24 : 16;
+      const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      circle.setAttribute("cx",x); circle.setAttribute("cy",y); circle.setAttribute("r",r);
+      circle.setAttribute("fill", isLit ? s.color : s.color+"33");
+      circle.setAttribute("stroke", isLit ? s.color : s.color+"77");
+      circle.setAttribute("stroke-width","1.3");
+      g.appendChild(circle);
+      const label=document.createElementNS("http://www.w3.org/2000/svg","text");
+      label.setAttribute("x",x); label.setAttribute("y", y+ (isLit?40:32));
+      label.setAttribute("class","heb");
+      label.textContent = s[currentLang].title;
+      g.appendChild(label);
+      const numTxt=document.createElementNS("http://www.w3.org/2000/svg","text");
+      numTxt.setAttribute("x",x); numTxt.setAttribute("y",y+4);
+      numTxt.setAttribute("fill","#1a1330");
+      numTxt.style.fontFamily="'Space Mono',monospace";
+      numTxt.style.fontSize="12px";
+      numTxt.style.fontWeight="700";
+      numTxt.textContent = s.n;
+      if(isLit) g.appendChild(numTxt);
+      ng.appendChild(g);
+    });
+  }
+
+  // Árbol pequeño decorativo (sin resaltar nada)
+  buildTreeSVG("miniPaths","miniNodes", null);
+
+  // ---------- Numerología ----------
+  const LETTER_VALUES = {
+    a:1,j:1,s:1, b:2,k:2,t:2, c:3,l:3,u:3, d:4,m:4,v:4,
+    e:5,n:5,w:5,'ñ':5, f:6,o:6,x:6, g:7,p:7,y:7, h:8,q:8,z:8, i:9,r:9
+  };
+  const VOWELS = new Set(['a','e','i','o','u']);
+
+  function stripAccents(str){ return str.normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+  function reduceNumber(num){
+    let master = null;
+    while(num > 9){
+      if(num===11 || num===22 || num===33){ master = num; break; }
+      num = String(num).split('').reduce((a,d)=>a+Number(d),0);
+    }
+    let finalDigit = num;
+    if(master){ finalDigit = String(master).split('').reduce((a,d)=>a+Number(d),0); }
+    return { value: finalDigit, master };
+  }
+
+  function lifePathFromDate(dateStr){
+    const digits = dateStr.replace(/-/g,'').split('').map(Number);
+    const sum = digits.reduce((a,b)=>a+b,0);
+    return reduceNumber(sum);
+  }
+  function expressionFromName(name){
+    const clean = stripAccents(name.toLowerCase()).replace(/[^a-zñ]/g,'');
+    let sum=0;
+    for(const ch of clean){ sum += LETTER_VALUES[ch] || 0; }
+    return reduceNumber(sum);
+  }
+  function soulUrgeFromName(name){
+    const clean = stripAccents(name.toLowerCase()).replace(/[^a-zñ]/g,'');
+    let sum=0;
+    for(const ch of clean){ if(VOWELS.has(ch)) sum += LETTER_VALUES[ch] || 0; }
+    if(sum===0) sum = 5;
+    return reduceNumber(sum);
+  }
+  function sefiraFor(n){ return SEFIROT.find(s=>s.n===n); }
+  function firstName(full){ return full.trim().split(/\s+/)[0]; }
+
+  // ---------- Año Personal y días favorables ----------
+  function reduceToSingleDigit(num){
+    while(num > 9){ num = String(num).split('').reduce((a,d)=>a+Number(d),0); }
+    return num;
+  }
+  function personalYearNumber(dateStr, targetYear){
+    const [, month, day] = dateStr.split('-').map(Number);
+    const yearDigits = reduceToSingleDigit(targetYear);
+    return reduceToSingleDigit(month + day + yearDigits);
+  }
+  function favorableDaysForNumber(n){
+    const days = [];
+    for(let d=1; d<=31; d++){ if(reduceToSingleDigit(d)===n) days.push(d); }
+    return days;
+  }
+  const PERSONAL_YEAR_MEANINGS = {
+    es: {
+      1:{theme:'Nuevos comienzos', text:'Un año para sembrar: iniciar proyectos, tomar la iniciativa y confiar en tus propias decisiones sin esperar la aprobación de nadie.'},
+      2:{theme:'Paciencia y cooperación', text:'Un año de espera activa: cultivar relaciones, escuchar más y avanzar en equipo antes que en solitario.'},
+      3:{theme:'Expresión y creatividad', text:'Un año sociable y creativo: comunicar, crear, disfrutar de la vida social y expresar lo que llevas dentro.'},
+      4:{theme:'Construcción y disciplina', text:'Un año de trabajo y bases sólidas: organizar, poner orden y sostener con disciplina lo que quieres construir a largo plazo.'},
+      5:{theme:'Cambio y libertad', text:'Un año de movimiento: cambios inesperados, viajes, nuevas experiencias y la invitación a soltar la rigidez.'},
+      6:{theme:'Responsabilidad y hogar', text:'Un año centrado en la familia, el hogar y los compromisos: cuidar de otros y de los vínculos más cercanos.'},
+      7:{theme:'Introspección', text:'Un año de retiro interior: estudio, espiritualidad, descanso mental y la necesidad de estar más contigo mismo/a.'},
+      8:{theme:'Poder y logros', text:'Un año de resultados materiales: negocios, reconocimiento, autoridad personal y cosecha del esfuerzo previo.'},
+      9:{theme:'Cierre de ciclos', text:'Un año para soltar, cerrar etapas y practicar la generosidad, preparando el terreno para el nuevo ciclo que comienza después.'}
+    },
+    en: {
+      1:{theme:'New beginnings', text:'A year to plant seeds: start projects, take initiative, and trust your own decisions without waiting for anyone\'s approval.'},
+      2:{theme:'Patience and cooperation', text:'A year of active waiting: nurture relationships, listen more, and move forward as a team rather than alone.'},
+      3:{theme:'Expression and creativity', text:'A sociable, creative year: communicate, create, enjoy social life, and express what you carry inside.'},
+      4:{theme:'Building and discipline', text:'A year of work and solid foundations: organize, bring order, and hold with discipline what you want to build long-term.'},
+      5:{theme:'Change and freedom', text:'A year of movement: unexpected changes, travel, new experiences, and an invitation to let go of rigidity.'},
+      6:{theme:'Responsibility and home', text:'A year centered on family, home, and commitments: caring for others and your closest bonds.'},
+      7:{theme:'Introspection', text:'A year of inner retreat: study, spirituality, mental rest, and the need to spend more time with yourself.'},
+      8:{theme:'Power and achievement', text:'A year of material results: business, recognition, personal authority, and harvesting previous effort.'},
+      9:{theme:'Closing cycles', text:'A year to let go, close chapters, and practice generosity, preparing the ground for the new cycle that follows.'}
+    }
+  };
+
+  function renderAspect(container, labelKey, sefira, calc){
+    const t = I18N[currentLang];
+    const card = document.createElement('div');
+    card.className='aspect-card';
+    card.style.borderLeftColor = sefira.color;
+    card.innerHTML = `
+      <div class="aspect-label">${t[labelKey]}</div>
+      <div class="aspect-head">
+        <span class="aspect-sefira">${sefira.name} · ${sefira[currentLang].title}</span>
+        <span class="aspect-number">${t.numberPrefix} ${calc.value}${calc.master? ' ('+t.masterFlag(calc.master).split(' —')[0].toLowerCase()+')':''}</span>
+      </div>
+      <p class="keywords"><strong>${t.symbolLabel}:</strong> ${sefira[currentLang].simbolo}</p>
+      <p class="keywords"><strong>${t.purposeLabel}:</strong> ${sefira[currentLang].proposito}</p>
+      <p>${sefira[currentLang].desc}</p>
+      <p class="keywords">${t.virtudLabel}: ${sefira[currentLang].virtud} &nbsp;·&nbsp; ${t.retoLabel}: ${sefira[currentLang].reto}</p>
+      <p class="keywords">${t.keywordsLabel}: ${sefira[currentLang].keywords.join(' · ')}</p>
+      ${calc.master ? `<span class="master-flag">${t.masterFlag(calc.master)}</span>` : ''}
+    `;
+    container.appendChild(card);
+  }
+
+  function buildSynthesis(nameFirst, sLP, sEX, sSU, lp, ex, su){
+    const L = currentLang;
+    const overlaps = [];
+    if(L==='es'){
+      if(sLP.n===sEX.n) overlaps.push(`tu Camino de Vida y tu Expresión convergen ambos en ${sLP.name}`);
+      if(sLP.n===sSU.n) overlaps.push(`tu Camino de Vida y tu Deseo del Alma convergen ambos en ${sLP.name}`);
+      if(sEX.n===sSU.n && sLP.n!==sEX.n) overlaps.push(`tu Expresión y tu Deseo del Alma convergen ambos en ${sEX.name}`);
+      let text = `${nameFirst}, tu Camino de Vida resuena con <strong>${sLP.name}</strong>, lo que sugiere que tu propósito de fondo tiene que ver con ${sLP.es.keywords[0]}. `;
+      text += `La forma en que te expresas ante el mundo está gobernada por <strong>${sEX.name}</strong>, mostrando que sueles manifestarte a través de ${sEX.es.keywords[0]}. `;
+      text += `En lo más profundo de tu deseo interior, <strong>${sSU.name}</strong> revela que anhelas ${sSU.es.keywords[0]}. `;
+      text += `Todo esto se materializa en <strong>Malkuth</strong>, el Reino: el plano donde estas tres energías se convierten en decisiones, hábitos y resultados concretos en tu vida diaria. `;
+      if(overlaps.length) text += `Algo a destacar: ${overlaps.join('; ')}, lo que indica una energía especialmente marcada en esa sefirá. `;
+      text += `<br><br><strong>Tu virtud principal a cultivar:</strong> ${sLP.es.virtud}, la cualidad propia de ${sLP.name}, la sefirá de tu Camino de Vida.`;
+      return text;
+    } else {
+      if(sLP.n===sEX.n) overlaps.push(`your Life Path and your Expression both converge on ${sLP.name}`);
+      if(sLP.n===sSU.n) overlaps.push(`your Life Path and your Soul Urge both converge on ${sLP.name}`);
+      if(sEX.n===sSU.n && sLP.n!==sEX.n) overlaps.push(`your Expression and your Soul Urge both converge on ${sEX.name}`);
+      let text = `${nameFirst}, your Life Path resonates with <strong>${sLP.name}</strong>, suggesting your underlying purpose has to do with ${sLP.en.keywords[0]}. `;
+      text += `The way you express yourself to the world is governed by <strong>${sEX.name}</strong>, showing that you tend to manifest through ${sEX.en.keywords[0]}. `;
+      text += `Deep within your inner desire, <strong>${sSU.name}</strong> reveals that you long for ${sSU.en.keywords[0]}. `;
+      text += `All of this becomes concrete in <strong>Malkuth</strong>, the Kingdom: the plane where these three energies turn into decisions, habits, and tangible results in your daily life. `;
+      if(overlaps.length) text += `Worth noting: ${overlaps.join('; ')}, indicating an especially strong energy in that sefirah. `;
+      text += `<br><br><strong>Your main virtue to cultivate:</strong> ${sLP.en.virtud}, the quality of ${sLP.name}, the sefirah of your Life Path.`;
+      return text;
+    }
+  }
+
+  function renderPersonalYears(dateStr){
+    const container = document.getElementById('personalYearContainer');
+    if(!container || !dateStr) return;
+    const t = I18N[currentLang];
+    const years = [2026, 2027];
+    let html = `<h2>${t.personalYearHeading}</h2><p style="color:var(--muted); margin-top:-6px;">${t.personalYearIntro}</p><div class="personal-year-grid">`;
+    years.forEach(yr=>{
+      const num = personalYearNumber(dateStr, yr);
+      const meaning = PERSONAL_YEAR_MEANINGS[currentLang][num];
+      const days = favorableDaysForNumber(num);
+      html += `
+        <div class="py-card">
+          <div class="py-year">${t.personalYearLabel} ${yr}</div>
+          <div class="py-number">${num}</div>
+          <div class="py-theme">${meaning.theme}</div>
+          <p>${meaning.text}</p>
+          <div class="py-days">${t.favorableDaysLabel}: ${days.join(', ')} ${t.ofEachMonth}</div>
+        </div>`;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+  }
+
+  function renderResultsSection(){
+    if(!lastReading) return;
+    const { name, lp, ex, su, sLP, sEX, sSU, litSet } = lastReading;
+    const t = I18N[currentLang];
+
+    buildTreeSVG("pathsGroup","nodesGroup", litSet);
+
+    const legend = document.getElementById('legendRow');
+    legend.innerHTML='';
+    const legendItems = [
+      {label:t.legendLifePath+': '+sLP.name, color:sLP.color},
+      {label:t.legendExpression+': '+sEX.name, color:sEX.color},
+      {label:t.legendSoulUrge+': '+sSU.name, color:sSU.color},
+      {label:t.legendManifest+': Malkuth', color: sefiraFor(10).color}
+    ];
+    legendItems.forEach(it=>{
+      const chip=document.createElement('div');
+      chip.className='legend-chip';
+      chip.innerHTML=`<span class="legend-dot" style="background:${it.color}"></span>${it.label}`;
+      legend.appendChild(chip);
+    });
+
+    const aspects = document.getElementById('aspectsContainer');
+    aspects.innerHTML='';
+    renderAspect(aspects, 'aspectLifePath', sLP, lp);
+    renderAspect(aspects, 'aspectExpression', sEX, ex);
+    renderAspect(aspects, 'aspectSoulUrge', sSU, su);
+
+    renderPersonalYears(lastReading.dateStr);
+
+    document.getElementById('synthesisText').innerHTML = buildSynthesis(firstName(name), sLP, sEX, sSU, lp, ex, su);
+
+    const grid = document.getElementById('allSefirotGrid');
+    grid.innerHTML='';
+    SEFIROT.forEach(s=>{
+      const card=document.createElement('div');
+      card.className='mini-card';
+      card.style.setProperty('--card-color', s.color);
+      card.innerHTML=`<h3><span class="num-badge">${s.n}</span>${s.name} · ${s[currentLang].title}</h3><p class="mini-meta" style="margin-bottom:8px;"><strong>${t.symbolLabel}:</strong> ${s[currentLang].simbolo}</p><p>${s[currentLang].desc}</p><div class="mini-meta">${t.virtudLabel}: ${s[currentLang].virtud}</div>`;
+      grid.appendChild(card);
+    });
+
+    const pathsGrid = document.getElementById('pathsGrid');
+    pathsGrid.innerHTML='';
+    PATHS.forEach(([a,b])=>{
+      const key = a+"-"+b;
+      const L = PATH_LETTERS[key];
+      if(!L) return;
+      const sa = sefiraFor(a), sb = sefiraFor(b);
+      const card=document.createElement('div');
+      card.className='letter-card';
+      card.innerHTML = `
+        <div class="letter-glyph">${L.glyph}</div>
+        <div class="letter-info">
+          <h3>${L.name}</h3>
+          <span class="letter-path">${sa.name} ↔ ${sb.name}</span>
+          <p>${L[currentLang]}</p>
+        </div>`;
+      pathsGrid.appendChild(card);
+    });
+  }
+
+  function renderAll(name, dateStr){
+    const lp = lifePathFromDate(dateStr);
+    const ex = expressionFromName(name);
+    const su = soulUrgeFromName(name);
+
+    const sLP = sefiraFor(lp.value);
+    const sEX = sefiraFor(ex.value);
+    const sSU = sefiraFor(su.value);
+
+    const litSet = new Set([sLP.n, sEX.n, sSU.n, 10]); // Malkuth siempre presente
+
+    lastReading = { name, dateStr, lp, ex, su, sLP, sEX, sSU, litSet };
+    renderResultsSection();
+
+    document.getElementById('results').style.display='block';
+    document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // ---------- Muro de pago (PayPal, 6€ pago único) ----------
+  function unlockForm(){
+    document.getElementById('paywallCard').style.display = 'none';
+    const formSection = document.getElementById('formSection');
+    formSection.style.display = 'block';
+    formSection.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // Si PayPal redirige de vuelta con ?paid=true tras un pago correcto, desbloqueamos automáticamente.
+  if(new URLSearchParams(window.location.search).get('paid') === 'true'){
+    unlockForm();
+  }
+
+  // ---------- Descarga del Árbol en PDF ----------
+  function stripHtml(html){
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  let bgImageDataUrl = null;
+  async function getBgImageDataUrl(){
+    if(bgImageDataUrl) return bgImageDataUrl;
+    try{
+      const res = await fetch('fondo-arbol-vida.png');
+      const blob = await res.blob();
+      bgImageDataUrl = await new Promise((resolve, reject)=>{
+        const reader = new FileReader();
+        reader.onloadend = ()=>resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }catch(e){ bgImageDataUrl = null; }
+    return bgImageDataUrl;
+  }
+
+  async function downloadReadingPdf(){
+    if(!lastReading || !window.jspdf) return;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit:'pt', format:'a4' });
+    const t = I18N[currentLang];
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 50;
+    const maxWidth = pageWidth - margin*2;
+    let y = 60;
+
+    const goldRGB = [217,175,82];
+    const parchmentRGB = [236,223,192];
+    const mutedRGB = [200,188,150];
+
+    const bgData = await getBgImageDataUrl();
+    function paintPageBackground(){
+      if(bgData){
+        try{ doc.addImage(bgData, 'PNG', 0, 0, pageWidth, pageHeight); }catch(e){}
+        try{
+          doc.saveGraphicsState();
+          doc.setGState(new doc.GState({opacity:0.82}));
+          doc.setFillColor(7,9,10);
+          doc.rect(0,0,pageWidth,pageHeight,'F');
+          doc.restoreGraphicsState();
+        }catch(e){
+          doc.setFillColor(7,9,10);
+          doc.rect(0,0,pageWidth,pageHeight,'F');
+        }
+      } else {
+        doc.setFillColor(7,9,10);
+        doc.rect(0,0,pageWidth,pageHeight,'F');
+      }
+    }
+    function newPageWithBg(){
+      doc.addPage();
+      paintPageBackground();
+      y = 60;
+    }
+    function ensureSpace(limit){
+      if(y > limit) newPageWithBg();
+    }
+    function hexToRgb(hex){
+      hex = hex.replace('#','');
+      const num = parseInt(hex,16);
+      return [(num>>16)&255, (num>>8)&255, num&255];
+    }
+    function drawTreeDiagram(litSet, boxX, boxY, boxWidth){
+      const scale = boxWidth/400;
+      const boxHeight = 600*scale;
+      PATHS.forEach(([a,b])=>{
+        const [x1,y1] = POS[a], [x2,y2] = POS[b];
+        const lit = litSet.has(a) && litSet.has(b);
+        doc.setDrawColor(...(lit?goldRGB:[90,85,70]));
+        doc.setLineWidth(lit?1.3:0.6);
+        doc.line(boxX+x1*scale, boxY+y1*scale, boxX+x2*scale, boxY+y2*scale);
+      });
+      SEFIROT.forEach(s=>{
+        const [x,y0] = POS[s.n];
+        const isLit = litSet.has(s.n);
+        const cx = boxX+x*scale, cy = boxY+y0*scale;
+        const r = (isLit? 15:9)*scale/1;
+        const rgb = hexToRgb(s.color);
+        doc.setFillColor(...rgb);
+        doc.setDrawColor(...(isLit?goldRGB:[90,85,70]));
+        doc.setLineWidth(isLit?1:0.5);
+        doc.circle(cx, cy, r, isLit?'FD':'D');
+        doc.setFont('times', isLit?'bold':'normal');
+        doc.setFontSize(isLit? 9*scale*2.2 : 7*scale*2.2);
+        doc.setTextColor(...(isLit?goldRGB:mutedRGB));
+        doc.text(`${s.name}`, cx, cy + r + 11*scale, {align:'center'});
+      });
+    }
+
+    paintPageBackground();
+
+    doc.setFont('times','bold');
+    doc.setFontSize(24);
+    doc.setTextColor(...goldRGB);
+    doc.text('El Árbol de la Vida', pageWidth/2, y, {align:'center'});
+    y += 22;
+    doc.setFontSize(12);
+    doc.setFont('times','italic');
+    doc.setTextColor(...mutedRGB);
+    doc.text('Lectura personal · Sonia Nook · conocimientosagrado.netlify.app', pageWidth/2, y, {align:'center'});
+    y += 26;
+
+    doc.setDrawColor(...goldRGB);
+    doc.line(margin, y, pageWidth-margin, y);
+    y += 24;
+
+    doc.setFont('times','bold');
+    doc.setFontSize(16);
+    doc.setTextColor(...parchmentRGB);
+    doc.text(`${lastReading.name}`, pageWidth/2, y, {align:'center'});
+    y += 16;
+    doc.setFont('times','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...mutedRGB);
+    let prettyDate = lastReading.dateStr || '';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(prettyDate)){
+      const [yy,mm,dd] = prettyDate.split('-');
+      prettyDate = `${dd}/${mm}/${yy}`;
+    }
+    doc.text(prettyDate, pageWidth/2, y, {align:'center'});
+    y += 24;
+
+    // Dibujo del Árbol de la Vida con las sefirot iluminadas de esta lectura
+    const treeBoxWidth = 260;
+    const treeBoxX = (pageWidth - treeBoxWidth)/2;
+    drawTreeDiagram(lastReading.litSet, treeBoxX, y, treeBoxWidth);
+    y += 260;
+
+    doc.setFont('times','italic');
+    doc.setFontSize(9);
+    doc.setTextColor(...mutedRGB);
+    const legendText = `${t.legendLifePath}: ${lastReading.sLP.name}  ·  ${t.legendExpression}: ${lastReading.sEX.name}  ·  ${t.legendSoulUrge}: ${lastReading.sSU.name}  ·  ${t.legendManifest}: Malkuth`;
+    const legendLines = doc.splitTextToSize(legendText, maxWidth);
+    doc.text(legendLines, pageWidth/2, y, {align:'center'});
+    y += legendLines.length*12 + 10;
+
+    function addAspect(labelKey, sefira, calc){
+      ensureSpace(680);
+      doc.setFillColor(...hexToRgb(sefira.color));
+      doc.circle(margin+4, y-4, 4, 'F');
+      doc.setFont('times','bold');
+      doc.setFontSize(13);
+      doc.setTextColor(...goldRGB);
+      doc.text(`${t[labelKey]}`, margin+14, y);
+      y += 18;
+      doc.setFont('times','bold');
+      doc.setFontSize(15);
+      doc.setTextColor(...parchmentRGB);
+      doc.text(`${sefira.name} · ${sefira[currentLang].title}  (${t.numberPrefix} ${calc.value}${calc.master?' · '+t.masterFlag(calc.master).split(' —')[0]:''})`, margin, y);
+      y += 17;
+
+      doc.setFont('times','bolditalic');
+      doc.setFontSize(10.5);
+      doc.setTextColor(...goldRGB);
+      doc.text(`${t.symbolLabel}:`, margin, y);
+      doc.setFont('times','normal');
+      doc.setTextColor(...mutedRGB);
+      const symbolLines = doc.splitTextToSize(sefira[currentLang].simbolo, maxWidth-70);
+      doc.text(symbolLines, margin+70, y);
+      y += symbolLines.length*12 + 6;
+      ensureSpace(700);
+
+      doc.setFont('times','bolditalic');
+      doc.setFontSize(10.5);
+      doc.setTextColor(...goldRGB);
+      doc.text(`${t.purposeLabel}:`, margin, y);
+      doc.setFont('times','normal');
+      doc.setTextColor(...mutedRGB);
+      const purposeLines = doc.splitTextToSize(sefira[currentLang].proposito, maxWidth-70);
+      doc.text(purposeLines, margin+70, y);
+      y += purposeLines.length*12 + 10;
+      ensureSpace(700);
+
+      doc.setFont('times','normal');
+      doc.setFontSize(11);
+      doc.setTextColor(...parchmentRGB);
+      const descLines = doc.splitTextToSize(sefira[currentLang].desc, maxWidth);
+      doc.text(descLines, margin, y);
+      y += descLines.length*13.5 + 6;
+      ensureSpace(700);
+
+      doc.setFont('times','italic');
+      doc.setFontSize(10);
+      doc.setTextColor(...mutedRGB);
+      doc.text(`${t.virtudLabel}: ${sefira[currentLang].virtud}  ·  ${t.retoLabel}: ${sefira[currentLang].reto}`, margin, y);
+      y += 26;
+      ensureSpace(720);
+    }
+
+    newPageWithBg();
+    doc.setFont('times','bold');
+    doc.setFontSize(16);
+    doc.setTextColor(...goldRGB);
+    doc.text(t.synthesisHeading.includes('lectura')?'Tus tres aspectos':'Your three aspects', margin, y);
+    y += 26;
+
+    addAspect('aspectLifePath', lastReading.sLP, lastReading.lp);
+    addAspect('aspectExpression', lastReading.sEX, lastReading.ex);
+    addAspect('aspectSoulUrge', lastReading.sSU, lastReading.su);
+
+    // Año Personal 2026-2027
+    ensureSpace(600);
+    doc.setFont('times','bold');
+    doc.setFontSize(15);
+    doc.setTextColor(...goldRGB);
+    doc.text(t.personalYearHeading, margin, y);
+    y += 20;
+    [2026, 2027].forEach(yr=>{
+      ensureSpace(700);
+      const num = personalYearNumber(lastReading.dateStr, yr);
+      const meaning = PERSONAL_YEAR_MEANINGS[currentLang][num];
+      const days = favorableDaysForNumber(num);
+      doc.setFont('times','bold');
+      doc.setFontSize(12);
+      doc.setTextColor(...parchmentRGB);
+      doc.text(`${t.personalYearLabel} ${yr}: ${num} — ${meaning.theme}`, margin, y);
+      y += 15;
+      doc.setFont('times','normal');
+      doc.setFontSize(10.5);
+      doc.setTextColor(...mutedRGB);
+      const meaningLines = doc.splitTextToSize(meaning.text, maxWidth);
+      doc.text(meaningLines, margin, y);
+      y += meaningLines.length*12.5 + 4;
+      doc.setFont('times','italic');
+      doc.setFontSize(9.5);
+      doc.text(`${t.favorableDaysLabel}: ${days.join(', ')} ${t.ofEachMonth}`, margin, y);
+      y += 22;
+    });
+
+    // Síntesis extendida
+    ensureSpace(600);
+    doc.setFont('times','bold');
+    doc.setFontSize(15);
+    doc.setTextColor(...goldRGB);
+    doc.text(t.synthesisHeading, margin, y);
+    y += 20;
+    doc.setFont('times','normal');
+    doc.setFontSize(11);
+    doc.setTextColor(...parchmentRGB);
+    const synthText = stripHtml(document.getElementById('synthesisText').innerHTML);
+    const synthLines = doc.splitTextToSize(synthText, maxWidth);
+    synthLines.forEach(line=>{
+      ensureSpace(770);
+      doc.text(line, margin, y);
+      y += 13.5;
+    });
+    y += 20;
+
+    ensureSpace(740);
+    doc.setDrawColor(...goldRGB);
+    doc.line(margin, y, pageWidth-margin, y);
+    y += 18;
+    doc.setFont('times','italic');
+    doc.setFontSize(9);
+    doc.setTextColor(...mutedRGB);
+    const disclaimerLines = doc.splitTextToSize('Esta lectura es una herramienta simbólica de reflexión personal inspirada en la tradición cabalística y la numerología. No constituye una ciencia exacta, diagnóstico psicológico ni predicción garantizada del futuro.', maxWidth);
+    doc.text(disclaimerLines, margin, y);
+    y += disclaimerLines.length*11 + 12;
+    doc.setFont('times','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...goldRGB);
+    doc.text('✦ El Árbol de la Vida — creado por Sonia Nook ✦', pageWidth/2, y, {align:'center'});
+    y += 14;
+    doc.setFontSize(9);
+    doc.setTextColor(...mutedRGB);
+    doc.text('conocimientosagrado.netlify.app', pageWidth/2, y, {align:'center'});
+
+    const safeName = lastReading.name.replace(/[^a-zA-Z0-9]+/g,'_');
+    doc.save(`Arbol-de-la-Vida-${safeName}.pdf`);
+  }
+
+  document.getElementById('downloadPdfBtn').addEventListener('click', downloadReadingPdf);
+
+  document.getElementById('confirmPaidBtn').addEventListener('click', unlockForm);
+
+  document.getElementById('copyPhoneBtn').addEventListener('click', function(){
+    const phone = document.getElementById('bizumPhone').textContent.trim();
+    const tag = document.getElementById('copiedTag');
+    const showCopied = () => { tag.classList.add('show'); setTimeout(()=>tag.classList.remove('show'), 1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(phone).then(showCopied).catch(()=>{
+        window.prompt('Copia el número manualmente:', phone);
+      });
+    } else {
+      window.prompt('Copia el número manualmente:', phone);
+    }
+  });
+
+  document.getElementById('readingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const firstname = document.getElementById('firstname').value.trim();
+    const lastname1 = document.getElementById('lastname1').value.trim();
+    const lastname2 = document.getElementById('lastname2').value.trim();
+    const date = document.getElementById('birthdate').value;
+    const err = document.getElementById('errorMsg');
+    if(!firstname || !lastname1 || !lastname2 || !date){ err.style.display='block'; return; }
+    err.style.display='none';
+    const name = `${firstname} ${lastname1} ${lastname2}`;
+    renderAll(name, date);
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(btn=>{
+    btn.addEventListener('click', function(){
+      currentLang = this.getAttribute('data-lang');
+      applyStaticI18n();
+      buildTreeSVG("miniPaths","miniNodes", null);
+      if(lastReading) renderResultsSection();
+    });
+  });
+
+  applyStaticI18n();
+
+})();
+</script>
+</body>
+</html>
